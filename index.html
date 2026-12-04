@@ -1,803 +1,1221 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="description" content="SocialPlug — social media campaign support and virtual number services.">
+
 <title>SocialPlug | Digital services, made simple</title>
+
 <style>
+
 :root{--bg:#090a12;--panel:#121421;--text:#f5f6ff;--muted:#a5a9bf;--purple:#8b5cf6;--blue:#4f8cff;--line:#292d43;--green:#39d6a3}
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
+
 body{margin:0;background:radial-gradient(circle at 80% 0%,#211644 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+
 a{color:inherit;text-decoration:none}
+
 .wrap{width:min(1120px,92%);margin:auto}
+
 header{height:76px;display:flex;align-items:center;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#090a12ed;backdrop-filter:blur(14px);z-index:5}
+
 nav{display:flex;align-items:center;justify-content:space-between;width:100%}
+
 .logo{font-size:1.4rem;font-weight:850}
+
 .logo span{color:#a78bfa}
+
 .navright{display:flex;align-items:center;gap:15px}
+
 .navlinks{display:flex;gap:22px;color:var(--muted);font-size:.93rem}
+
 .btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;cursor:pointer;color:white;background:linear-gradient(110deg,var(--purple),var(--blue))}
+
 .btn.secondary{background:#20243a;border:1px solid var(--line)}
+
 .btn:disabled{opacity:.6;cursor:not-allowed}
+
 .currency{background:#171a29;color:white;border:1px solid var(--line);padding:10px;border-radius:10px}
+
 .hero{padding:78px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+
 .tag,.label{display:inline-block;border:1px solid #8b5cf655;background:#8b5cf61a;color:#c4b5fd;padding:7px 12px;border-radius:30px;font-size:.82rem;font-weight:700}
+
 h1{font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.03;letter-spacing:-3px;margin:20px 0}
+
 .gradient{background:linear-gradient(100deg,#c4b5fd,#72a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
 .lead{color:var(--muted);font-size:1.1rem;max-width:560px}
+
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
 .preview,.card,.modalbox,.dash-shell{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+
 .preview{background:linear-gradient(145deg,#1b1c31,#10121e)}
+
 .preview-top{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:18px}
+
 .status{color:var(--green)}
+
 .metric,.mini,.dash-stat{background:#ffffff08;border:1px solid #ffffff10;border-radius:14px;padding:16px;margin:10px 0}
+
 .metric strong,.mini b{display:block;font-size:1.2rem}
+
 .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
 .mini small,.metric small,.sub,.card p,.notice,footer{color:var(--muted)}
+
 section{padding:48px 0}
+
 .department{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:18px}
+
 h2{font-size:2rem;margin:0}
+
 .sub{margin:8px 0 0}
+
 .grid,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
 .card h3{margin:12px 0 5px}
+
 .card p{font-size:.93rem}
+
 .icon{font-size:1.4rem}
+
 .cta{background:linear-gradient(110deg,#27184c,#172b52);border:1px solid #ffffff1c;border-radius:24px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+
 .notice{font-size:.82rem;margin-top:14px}
+
 .modal,.dash-modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;padding:18px;align-items:center;justify-content:center;overflow:auto}
+
 .modal.open{display:flex}
+
 .modalbox{width:min(520px,100%);max-height:94vh;overflow:auto}
+
 .modalbox h2{font-size:1.5rem}
+
 .tabs,.formactions,.dash-actions{display:flex;gap:9px;margin:16px 0}
+
 .tab{flex:1;padding:10px;border-radius:10px;background:#20243a;color:white;border:1px solid var(--line)}
+
 .tab.active{background:#7047cb}
+
 .hidden{display:none!important}
+
 label{display:block;color:var(--muted);font-size:.88rem;margin:12px 0 6px}
+
 input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b0d17;color:white;font:inherit}
+
 .formactions .btn{flex:1}
+
 .message{font-size:.88rem;margin-top:12px;overflow-wrap:anywhere}
+
 .dash-modal.open{display:block}
+
 .dash-shell{width:min(850px,100%);margin:20px auto}
+
 .dash-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
 .dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+
 .dash-stat strong{display:block;font-size:1.3rem}
+
 .profile-box{background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px}
+
 .profile-box h3{margin-top:0}
+
 .profile-actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+
 .profile-actions button{flex:1}
+
+.customer-card{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+
+.customer-card p{margin:6px 0;color:var(--muted);font-size:.9rem}
+
+.customer-card strong{color:var(--text)}
+
 footer{padding:30px 0;border-top:1px solid var(--line);font-size:.88rem}
+
 @media(max-width:760px){
+
 .navlinks{display:none}
+
 .hero{grid-template-columns:1fr;padding:50px 0 30px}
+
 .grid,.steps,.dash-grid{grid-template-columns:1fr}
+
 .department,.cta{display:block}
+
 .cta .btn{margin-top:15px}
+
 h1{letter-spacing:-2px}
+
 .currency{padding:8px}
+
 .navright{gap:7px}
+
 }
+
 </style>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head>
+
 <body>
+
 <header>
+
 <div class="wrap">
+
 <nav>
+
 <a class="logo" href="#top">Social<span>Plug</span></a>
+
 <div class="navright">
+
 <div class="navlinks">
+
 <a href="#social">Social services</a>
+
 <a href="#numbers">Virtual numbers</a>
+
 <a href="#how">How it works</a>
+
 </div>
+
 <select class="currency" id="currency" aria-label="Choose currency">
+
 <option value="NGN">₦ NGN</option>
+
 <option value="USD">$ USD</option>
+
 </select>
+
 <button class="btn" onclick="openModal('signup')">Get started</button>
+
 </div>
+
 </nav>
+
 </div>
+
 </header>
+
 <main id="top">
+
 <div class="wrap hero">
+
 <div>
+
 <span class="tag">✦ ONE PLATFORM. TWO DIGITAL SOLUTIONS.</span>
+
 <h1>Your digital needs.<br><span class="gradient">Plugged in.</span></h1>
+
 <p class="lead">SocialPlug brings social media campaign support and virtual phone number services together in one simple platform.</p>
+
 <div class="hero-actions">
+
 <a class="btn" href="#social">Explore services →</a>
+
 <a class="btn secondary" href="#numbers">Explore virtual numbers</a>
+
 </div>
+
 <p class="notice">Clear service information, transparent order handling and customer support. Availability depends on the service provider and country.</p>
+
 </div>
+
 <div class="preview">
-<div class="preview-top">
-<b>Your SocialPlug hub</b>
-<span class="status">● Live platform setup</span>
-</div>
+
+<div class="preview-top"><b>Your SocialPlug hub</b><span class="status">● Live platform setup</span></div>
+
 <div class="metric">
+
 <small>One account for both departments</small>
+
 <strong>Social services + Virtual numbers</strong>
+
 <small>Manage your requests from one place.</small>
+
 </div>
+
 <div class="mini-grid">
+
 <div class="mini"><b>01</b><small>Social campaigns</small></div>
+
 <div class="mini"><b>02</b><small>Virtual numbers</small></div>
+
 <div class="mini"><b>₦ / $</b><small>Currency options</small></div>
+
 <div class="mini"><b>24/7*</b><small>Online access</small></div>
+
 </div>
+
 <p class="notice">*Website access does not mean every service or supplier is available at all times.</p>
+
 <button class="btn secondary" type="button" onclick="openDashboard()">My account dashboard →</button>
+
 </div>
+
 </div>
-<section id="social">
-<div class="wrap">
-<div class="department">
-<div>
-<h2>Social media services</h2>
-<p class="sub">Plan campaigns and improve your online presence with platform-compliant support.</p>
-</div>
-<span class="label">DEPARTMENT 01</span>
-</div>
+
+<section id="social"><div class="wrap">
+
+<div class="department"><div><h2>Social media services</h2><p class="sub">Plan campaigns and improve your online presence with platform-compliant support.</p></div><span class="label">DEPARTMENT 01</span></div>
+
 <div class="grid">
+
 <article class="card"><div class="icon">♪</div><h3>TikTok promotion</h3><p>Content promotion planning, audience targeting and campaign support.</p><span class="label">Campaign support</span></article>
+
 <article class="card"><div class="icon">◎</div><h3>Instagram growth</h3><p>Profile optimisation, content strategy and compliant promotional campaigns.</p><span class="label">Account growth</span></article>
+
 <article class="card"><div class="icon">▶</div><h3>YouTube promotion</h3><p>Video discovery campaigns, channel optimisation and content planning.</p><span class="label">Video promotion</span></article>
+
 <article class="card"><div class="icon">f</div><h3>Facebook promotion</h3><p>Page strategy, audience targeting and campaign setup assistance.</p><span class="label">Page promotion</span></article>
+
 <article class="card"><div class="icon">𝕏</div><h3>X promotion</h3><p>Content positioning and audience-building campaign support.</p><span class="label">Content reach</span></article>
+
 <article class="card"><div class="icon">✧</div><h3>Custom campaign</h3><p>Tell us your platform, target audience and campaign objective.</p><span class="label">Made to order</span></article>
+
 </div>
+
 <p class="notice">SocialPlug will not sell fake followers, bots, stolen accounts or guaranteed engagement. Campaigns must follow each platform's rules.</p>
-</div>
-</section>
-<section id="numbers">
-<div class="wrap">
-<div class="department">
-<div>
-<h2>Virtual phone numbers</h2>
-<p class="sub">Explore temporary SMS numbers and longer-term virtual number rentals, subject to country and provider support.</p>
-</div>
-<span class="label">DEPARTMENT 02</span>
-</div>
+
+</div></section>
+
+<section id="numbers"><div class="wrap">
+
+<div class="department"><div><h2>Virtual phone numbers</h2><p class="sub">Explore temporary SMS numbers and longer-term virtual number rentals, subject to country and provider support.</p></div><span class="label">DEPARTMENT 02</span></div>
+
 <div class="grid">
+
 <article class="card"><div class="icon">✉</div><h3>Temporary SMS</h3><p>Short-term number access for supported SMS use cases. Availability and message delivery vary by provider.</p><span class="label">Short-term access</span></article>
+
 <article class="card"><div class="icon">☎</div><h3>Long-term numbers</h3><p>Rent a virtual number for a longer period where the supplier supports ongoing access.</p><span class="label">Number rental</span></article>
+
 <article class="card"><div class="icon">🌍</div><h3>Multiple countries</h3><p>Browse supported locations such as the USA, UK, Canada and other countries when available.</p><span class="label">Country options</span></article>
+
 </div>
+
 <p class="notice">Virtual numbers are not guaranteed to work with WhatsApp, banks or every online service. Use them only where permitted; they are not a way to bypass identity checks or account security.</p>
-</div>
-</section>
-<section id="how">
-<div class="wrap">
+
+</div></section>
+
+<section id="how"><div class="wrap">
+
 <h2>How SocialPlug works</h2>
+
 <p class="sub">We plan to start with manual order review, then add secure automation as the platform grows.</p>
+
 <div class="steps">
+
 <div class="card"><span class="label">01 / CREATE ACCOUNT</span><h3>Join SocialPlug</h3><p>Create one customer account for both departments.</p></div>
+
 <div class="card"><span class="label">02 / CHOOSE SERVICE</span><h3>Place a request</h3><p>Select a service and review its details.</p></div>
+
 <div class="card"><span class="label">03 / TRACK</span><h3>Get updates</h3><p>View your order status and contact support.</p></div>
+
 </div>
-</div>
-</section>
-<section>
-<div class="wrap">
-<div class="cta">
-<div>
-<h2>One account. More possibilities.</h2>
-<p class="sub">Create your SocialPlug account to get started.</p>
-</div>
+
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+
+<div><h2>One account. More possibilities.</h2><p class="sub">Create your SocialPlug account to get started.</p></div>
+
 <button class="btn" onclick="openModal('signup')">Create account →</button>
-</div>
-</div>
-</section>
+
+</div></div></section>
+
 </main>
-<footer>
-<div class="wrap">© 2026 SocialPlug. All rights reserved.</div>
-</footer>
+
+<footer><div class="wrap">© 2026 SocialPlug. All rights reserved.</div></footer>
+
 <!-- ACCOUNT MODAL -->
+
 <div class="modal" id="accountModal">
+
 <div class="modalbox">
+
 <h2 id="modalTitle">Welcome to SocialPlug</h2>
+
 <p class="sub">Create an account or sign in securely.</p>
+
 <div class="tabs">
+
 <button class="tab active" id="signupTab" onclick="showTab('signup')">Create account</button>
+
 <button class="tab" id="loginTab" onclick="showTab('login')">Log in</button>
+
 </div>
+
 <form id="accountForm">
+
 <div id="signupFields">
+
 <label for="fullName">Full name</label>
+
 <input id="fullName" autocomplete="name" placeholder="Your full name">
+
 <label for="phone">Phone number</label>
+
 <input id="phone" type="tel" autocomplete="tel" placeholder="Your phone number">
+
 </div>
+
 <label for="accountEmail">Email address</label>
+
 <input id="accountEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+
 <label for="accountPassword">Password</label>
+
 <input id="accountPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+
 <div class="formactions">
+
 <button class="btn" type="submit" id="accountSubmit">Create account</button>
+
 <button class="btn secondary" type="button" onclick="closeModal()">Close</button>
+
 </div>
+
 <p class="message" id="accountMessage" role="status"></p>
+
 </form>
+
 </div>
+
 </div>
+
 <!-- CUSTOMER DASHBOARD -->
+
 <div class="dash-modal" id="dashboardModal">
+
 <div class="dash-shell">
+
 <div class="dash-head">
-<div>
-<b>SocialPlug customer dashboard</b>
-<div class="notice" id="dashEmail">Your account</div>
-</div>
+
+<div><b>SocialPlug customer dashboard</b><div class="notice" id="dashEmail">Your account</div></div>
+
 <button class="btn secondary" type="button" onclick="signOut()">Sign out</button>
+
 </div>
+
 <div style="padding:20px">
+
 <span class="tag">CUSTOMER OVERVIEW</span>
+
 <h2 style="margin-top:14px">Welcome, <span id="welcomeName">Customer</span>!</h2>
+
 <p class="sub">Manage your SocialPlug customer account.</p>
+
 <div class="dash-grid">
-<div class="dash-stat">
-<small>Wallet balance</small>
-<strong>₦0.00</strong>
-<small class="sub">Wallet not connected</small>
+
+<div class="dash-stat"><small>Wallet balance</small><strong>₦0.00</strong><small class="sub">Wallet not connected</small></div>
+
+<div class="dash-stat"><small>Total orders</small><strong id="customerTotalOrders">0</strong><small class="sub">Your submitted orders</small></div>
+
+<div class="dash-stat"><small>Account status</small><strong>Active</strong><small class="sub">Signed in</small></div>
+
 </div>
-<div class="dash-stat">
-<small>Total orders</small>
-<strong id="customerTotalOrders">0</strong>
-<small class="sub">Your submitted orders</small>
-</div>
-<div class="dash-stat">
-<small>Account status</small>
-<strong>Active</strong>
-<small class="sub">Signed in</small>
-</div>
-</div>
-<!-- PROFILE SECTION -->
+
 <div class="profile-box">
+
 <h3>My profile</h3>
+
 <p class="sub">View and update your personal information.</p>
+
 <form id="profileForm">
+
 <label for="profileName">Full name</label>
+
 <input id="profileName" type="text" required placeholder="Your full name">
+
 <label for="profilePhone">Phone number</label>
+
 <input id="profilePhone" type="tel" required placeholder="Your phone number">
+
 <label for="profileEmail">Email address</label>
+
 <input id="profileEmail" type="email" readonly>
+
 <div class="profile-actions">
+
 <button class="btn" type="submit" id="saveProfileBtn">Save changes</button>
+
 <button class="btn secondary" type="button" onclick="loadProfile()">Cancel</button>
+
 </div>
+
 <p class="message" id="profileMessage" role="status"></p>
+
 </form>
+
 </div>
-<!-- PLACE ORDER -->
+
 <div class="profile-box">
+
 <h3>Place a new order</h3>
+
 <p class="sub">Choose a service and submit your request.</p>
+
 <form id="orderForm">
+
 <label for="orderType">Service department</label>
+
 <select id="orderType" class="currency" style="width:100%">
+
 <option value="Social Media">Social Media Services</option>
+
 <option value="Virtual Numbers">Virtual Number Services</option>
+
 </select>
+
 <label for="orderService">Choose service</label>
+
 <select id="orderService" class="currency" style="width:100%">
+
 <option value="TikTok promotion">TikTok promotion</option>
+
 <option value="Instagram growth">Instagram growth</option>
+
 <option value="YouTube promotion">YouTube promotion</option>
+
 <option value="Facebook promotion">Facebook promotion</option>
+
 <option value="X promotion">X promotion</option>
+
 <option value="Custom campaign">Custom campaign</option>
+
 </select>
+
 <label for="orderQuantity">Quantity</label>
+
 <input id="orderQuantity" type="number" min="1" value="1" required>
+
 <label for="orderTarget">Profile link or additional details</label>
+
 <input id="orderTarget" type="text" placeholder="Enter link or request details">
+
 <button class="btn" type="submit" id="placeOrderBtn" style="width:100%;margin-top:18px">Submit order</button>
+
 <p class="message" id="orderMessage" role="status"></p>
+
 </form>
+
 </div>
-<!-- CUSTOMER ORDER HISTORY -->
+
 <div class="profile-box">
+
 <h3>My orders</h3>
+
 <p class="sub">View and track your submitted requests.</p>
-<div id="ordersList">
-<p class="notice">Your orders will appear here.</p>
+
+<div id="ordersList"><p class="notice">Your orders will appear here.</p></div>
+
 </div>
-</div>
+
 <!-- ADMIN DASHBOARD -->
+
 <div class="profile-box hidden" id="adminPanel">
+
 <span class="tag">ADMINISTRATOR</span>
+
 <h3>SocialPlug Admin Dashboard</h3>
-<p class="sub">Manage customer orders and requests.</p>
+
+<p class="sub">Manage customer accounts and orders.</p>
+
 <div class="dash-grid">
-<div class="dash-stat">
-<small>Total orders</small>
-<strong id="adminTotalOrders">0</strong>
+
+<div class="dash-stat"><small>Total orders</small><strong id="adminTotalOrders">0</strong></div>
+
+<div class="dash-stat"><small>Pending orders</small><strong id="adminPendingOrders">0</strong></div>
+
+<div class="dash-stat"><small>Completed orders</small><strong id="adminCompletedOrders">0</strong></div>
+
 </div>
-<div class="dash-stat">
-<small>Pending orders</small>
-<strong id="adminPendingOrders">0</strong>
-</div>
-<div class="dash-stat">
-<small>Completed orders</small>
-<strong id="adminCompletedOrders">0</strong>
-</div>
-</div>
-<h3>All customer orders</h3>
-<div id="adminOrdersList">
-<p class="notice">Your customer orders will appear here.</p>
-</div>
+
+<h3>Customer Management</h3>
+
+<p class="sub">View registered customers and their account information.</p>
+
+<div id="adminCustomersList"><p class="notice">Customer accounts will appear here.</p></div>
+
+<h3 style="margin-top:28px">All customer orders</h3>
+
+<div id="adminOrdersList"><p class="notice">Your customer orders will appear here.</p></div>
+
 <p class="message" id="adminMessage" role="status"></p>
+
 </div>
-</div><!-- END DASHBOARD CONTENT -->
-</div><!-- END DASH SHELL -->
-</div><!-- END DASH MODAL -->
+
+</div>
+
+</div>
+
+</div>
+
 <script>
-// ======================================
-// SUPABASE CONNECTION
-// ======================================
-const SUPABASE_URL = 'https://srbkqmuppuzljabzwjov.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_1ogbxV5EgY3vI5a1oEJztw_kZ8c25AU';
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
-// ======================================
-// ELEMENTS AND VARIABLES
-// ======================================
-const modal = document.getElementById('accountModal');
-const dashboardModal = document.getElementById('dashboardModal');
-let currentTab = 'signup';
-let currentUser = null;
-// ======================================
-// ACCOUNT MODAL
-// ======================================
-function openModal(tab = 'signup') {
-    modal.classList.add('open');
-    showTab(tab);
+
+const SUPABASE_URL='https://srbkqmuppuzljabzwjov.supabase.co';
+
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_1ogbxV5EgY3vI5a1oEJztw_kZ8c25AU';
+
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+const modal=document.getElementById('accountModal');
+
+const dashboardModal=document.getElementById('dashboardModal');
+
+let currentTab='signup';
+
+let currentUser=null;
+
+function openModal(tab='signup'){
+
+ modal.classList.add('open');
+
+ showTab(tab);
+
 }
-function closeModal() {
-    modal.classList.remove('open');
+
+function closeModal(){modal.classList.remove('open');}
+
+function showTab(tab){
+
+ currentTab=tab;
+
+ const signup=tab==='signup';
+
+ document.getElementById('signupFields').classList.toggle('hidden',!signup);
+
+ document.getElementById('fullName').required=signup;
+
+ document.getElementById('phone').required=signup;
+
+ document.getElementById('modalTitle').textContent=signup?'Create your SocialPlug account':'Log in to SocialPlug';
+
+ document.getElementById('accountSubmit').textContent=signup?'Create account':'Log in';
+
+ document.getElementById('accountPassword').autocomplete=signup?'new-password':'current-password';
+
+ document.getElementById('signupTab').classList.toggle('active',signup);
+
+ document.getElementById('loginTab').classList.toggle('active',!signup);
+
+ document.getElementById('accountMessage').textContent='';
+
 }
-function showTab(tab) {
-    currentTab = tab;
-    const signup = tab === 'signup';
-    document.getElementById('signupFields').classList.toggle('hidden', !signup);
-    document.getElementById('fullName').required = signup;
-    document.getElementById('phone').required = signup;
-    document.getElementById('modalTitle').textContent =
-        signup ? 'Create your SocialPlug account' : 'Log in to SocialPlug';
-    document.getElementById('accountSubmit').textContent =
-        signup ? 'Create account' : 'Log in';
-    document.getElementById('accountPassword').autocomplete =
-        signup ? 'new-password' : 'current-password';
-    document.getElementById('signupTab').classList.toggle('active', signup);
-    document.getElementById('loginTab').classList.toggle('active', !signup);
-    document.getElementById('accountMessage').textContent = '';
+
+async function ensureProfile(user){
+
+ const metadata=user.user_metadata||{};
+
+ const {data:existing,error:fetchError}=await supabaseClient.from('profiles').select('*').eq('id',user.id).maybeSingle();
+
+ if(fetchError)throw fetchError;
+
+ if(existing)return existing;
+
+ const {data,error}=await supabaseClient.from('profiles').upsert({
+
+  id:user.id,
+
+  full_name:metadata.full_name||'',
+
+  phone:metadata.phone||'',
+
+  email:user.email
+
+ },{onConflict:'id'}).select().single();
+
+ if(error)throw error;
+
+ return data;
+
 }
-// ======================================
-// CREATE OR LOAD CUSTOMER PROFILE
-// ======================================
-async function ensureProfile(user) {
-    const metadata = user.user_metadata || {};
-    const { data: existing, error: fetchError } = await supabaseClient
-        .from('profiles')
-        .select('*')
-        .eq('id', user.id)
-        .maybeSingle();
-    if (fetchError) throw fetchError;
-    if (existing) return existing;
-    const { data, error } = await supabaseClient
-        .from('profiles')
-        .upsert({
-            id: user.id,
-            full_name: metadata.full_name || '',
-            phone: metadata.phone || '',
-            email: user.email
-        }, {
-            onConflict: 'id'
-        })
-        .select()
-        .single();
-    if (error) throw error;
-    return data;
+
+async function loadProfile(){
+
+ if(!currentUser)return;
+
+ const message=document.getElementById('profileMessage');
+
+ message.textContent='Loading your profile...';
+
+ try{
+
+  const profile=await ensureProfile(currentUser);
+
+  document.getElementById('profileName').value=profile.full_name||currentUser.user_metadata?.full_name||'';
+
+  document.getElementById('profilePhone').value=profile.phone||currentUser.user_metadata?.phone||'';
+
+  document.getElementById('profileEmail').value=currentUser.email||'';
+
+  document.getElementById('welcomeName').textContent=profile.full_name||'Customer';
+
+  document.getElementById('dashEmail').textContent=currentUser.email||'Signed in';
+
+  message.textContent='';
+
+ }catch(error){message.textContent='Profile loading error: '+error.message;}
+
 }
-// ======================================
-// LOAD CUSTOMER PROFILE
-// ======================================
-async function loadProfile() {
-    if (!currentUser) return;
-    const message = document.getElementById('profileMessage');
-    message.textContent = 'Loading your profile...';
-    try {
-        const profile = await ensureProfile(currentUser);
-        document.getElementById('profileName').value =
-            profile.full_name || currentUser.user_metadata?.full_name || '';
-        document.getElementById('profilePhone').value =
-            profile.phone || currentUser.user_metadata?.phone || '';
-        document.getElementById('profileEmail').value =
-            currentUser.email || '';
-        document.getElementById('welcomeName').textContent =
-            profile.full_name || 'Customer';
-        document.getElementById('dashEmail').textContent =
-            currentUser.email || 'Signed in';
-        message.textContent = '';
-    } catch (error) {
-        message.textContent = 'Profile loading error: ' + error.message;
+
+async function showDashboard(user){
+
+ currentUser=user;
+
+ dashboardModal.classList.add('open');
+
+ await loadProfile();
+
+ await loadOrders();
+
+ await loadAdminPanel(user);
+
+}
+
+async function openDashboard(){
+
+ const {data,error}=await supabaseClient.auth.getUser();
+
+ if(error||!data.user){openModal('login');return;}
+
+ await showDashboard(data.user);
+
+}
+
+document.getElementById('profileForm').addEventListener('submit',async function(e){
+
+ e.preventDefault();
+
+ if(!currentUser)return;
+
+ const button=document.getElementById('saveProfileBtn');
+
+ const message=document.getElementById('profileMessage');
+
+ const fullName=document.getElementById('profileName').value.trim();
+
+ const phone=document.getElementById('profilePhone').value.trim();
+
+ if(!fullName||!phone){message.textContent='Please enter your full name and phone number.';return;}
+
+ button.disabled=true;
+
+ button.textContent='Saving...';
+
+ message.textContent='Updating your profile...';
+
+ try{
+
+  const {data,error}=await supabaseClient.from('profiles').update({
+
+   full_name:fullName,phone:phone
+
+  }).eq('id',currentUser.id).select().single();
+
+  if(error)throw error;
+
+  document.getElementById('welcomeName').textContent=data.full_name;
+
+  message.textContent='Your profile has been updated successfully!';
+
+  await loadAdminPanel(currentUser);
+
+ }catch(error){message.textContent='Update failed: '+error.message;}
+
+ finally{button.disabled=false;button.textContent='Save changes';}
+
+});
+
+const orderType=document.getElementById('orderType');
+
+const orderService=document.getElementById('orderService');
+
+orderType.addEventListener('change',function(){
+
+ const services=orderType.value==='Virtual Numbers'
+
+ ?['Temporary SMS','Long-term numbers','Multiple countries']
+
+ :['TikTok promotion','Instagram growth','YouTube promotion','Facebook promotion','X promotion','Custom campaign'];
+
+ orderService.innerHTML='';
+
+ services.forEach(service=>{
+
+  const option=document.createElement('option');
+
+  option.value=service;
+
+  option.textContent=service;
+
+  orderService.appendChild(option);
+
+ });
+
+});
+
+document.getElementById('orderForm').addEventListener('submit',async function(e){
+
+ e.preventDefault();
+
+ const button=document.getElementById('placeOrderBtn');
+
+ const message=document.getElementById('orderMessage');
+
+ if(!currentUser){message.textContent='Please log in before placing an order.';return;}
+
+ const quantity=Number(document.getElementById('orderQuantity').value);
+
+ if(!Number.isInteger(quantity)||quantity<1){message.textContent='Please enter a valid quantity.';return;}
+
+ button.disabled=true;
+
+ button.textContent='Submitting...';
+
+ message.textContent='Saving your order...';
+
+ try{
+
+  const {error}=await supabaseClient.from('orders').insert({
+
+   user_id:currentUser.id,
+
+   service_type:orderType.value,
+
+   service_name:orderService.value,
+
+   quantity:quantity,
+
+   target_link:document.getElementById('orderTarget').value.trim()||null,
+
+   amount:0
+
+  });
+
+  if(error)throw error;
+
+  message.textContent='Your order has been submitted successfully!';
+
+  document.getElementById('orderForm').reset();
+
+  orderType.dispatchEvent(new Event('change'));
+
+  await loadOrders();
+
+  await loadAdminPanel(currentUser);
+
+ }catch(error){message.textContent='Order submission failed: '+error.message;}
+
+ finally{button.disabled=false;button.textContent='Submit order';}
+
+});
+
+async function loadOrders(){
+
+ if(!currentUser)return;
+
+ const ordersList=document.getElementById('ordersList');
+
+ ordersList.textContent='Loading your orders...';
+
+ try{
+
+  const {data,error}=await supabaseClient.from('orders').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+
+  if(error)throw error;
+
+  document.getElementById('customerTotalOrders').textContent=data?.length||0;
+
+  ordersList.innerHTML='';
+
+  if(!data||data.length===0){ordersList.textContent='You have not placed any orders yet.';return;}
+
+  data.forEach(order=>{
+
+   const box=document.createElement('div');
+
+   box.className='metric';
+
+   const title=document.createElement('strong');
+
+   title.textContent=order.service_name;
+
+   const details=document.createElement('p');
+
+   details.textContent='Department: '+order.service_type+' | Quantity: '+order.quantity;
+
+   const status=document.createElement('p');
+
+   status.textContent='Status: '+order.status;
+
+   const amount=document.createElement('p');
+
+   amount.textContent='Amount: ₦'+Number(order.amount).toFixed(2);
+
+   const date=document.createElement('small');
+
+   date.textContent='Submitted: '+new Date(order.created_at).toLocaleString();
+
+   box.append(title,details,status,amount,date);
+
+   ordersList.appendChild(box);
+
+  });
+
+ }catch(error){ordersList.textContent='Could not load orders: '+error.message;}
+
+}
+
+// ADMIN DASHBOARD AND CUSTOMER MANAGEMENT
+
+async function loadAdminPanel(user){
+
+ const panel=document.getElementById('adminPanel');
+
+ const list=document.getElementById('adminOrdersList');
+
+ const customersList=document.getElementById('adminCustomersList');
+
+ const message=document.getElementById('adminMessage');
+
+ panel.classList.add('hidden');
+
+ message.textContent='';
+
+ try{
+
+  const {data:admin,error:adminError}=await supabaseClient.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+
+  if(adminError)throw adminError;
+
+  if(!admin)return;
+
+  panel.classList.remove('hidden');
+
+  customersList.textContent='Loading customers...';
+
+  list.textContent='Loading orders...';
+
+  const [profilesResult,ordersResult]=await Promise.all([
+
+   supabaseClient.from('profiles').select('id,full_name,phone,email'),
+
+   supabaseClient.from('orders').select('*').order('created_at',{ascending:false})
+
+  ]);
+
+  if(profilesResult.error)throw profilesResult.error;
+
+  if(ordersResult.error)throw ordersResult.error;
+
+  const profiles=profilesResult.data||[];
+
+  const orders=ordersResult.data||[];
+
+  const customerMap={};
+
+  profiles.forEach(profile=>customerMap[profile.id]=profile);
+
+  // CUSTOMER MANAGEMENT LIST
+
+  customersList.innerHTML='';
+
+  if(profiles.length===0){
+
+   customersList.textContent='No registered customer profiles found.';
+
+  }else{
+
+   profiles.forEach(profile=>{
+
+    const customerOrders=orders.filter(order=>order.user_id===profile.id);
+
+    const card=document.createElement('div');
+
+    card.className='customer-card';
+
+    const name=document.createElement('h3');
+
+    name.textContent=profile.full_name||'Unnamed customer';
+
+    const email=document.createElement('p');
+
+    email.textContent='Email: '+(profile.email||'Not provided');
+
+    const phone=document.createElement('p');
+
+    phone.textContent='Phone: '+(profile.phone||'Not provided');
+
+    const count=document.createElement('p');
+
+    count.textContent='Total orders: '+customerOrders.length;
+
+    const account=document.createElement('p');
+
+    account.textContent='Customer ID: '+profile.id;
+
+    card.append(name,email,phone,count,account);
+
+    customersList.appendChild(card);
+
+   });
+
+  }
+
+  // ADMIN ORDER STATISTICS
+
+  document.getElementById('adminTotalOrders').textContent=orders.length;
+
+  document.getElementById('adminPendingOrders').textContent=orders.filter(o=>o.status==='Pending').length;
+
+  document.getElementById('adminCompletedOrders').textContent=orders.filter(o=>o.status==='Completed').length;
+
+  // ALL CUSTOMER ORDERS
+
+  list.innerHTML='';
+
+  if(orders.length===0){
+
+   list.textContent='No customer orders yet.';
+
+   return;
+
+  }
+
+  orders.forEach(order=>{
+
+   const customer=customerMap[order.user_id]||{};
+
+   const box=document.createElement('div');
+
+   box.className='customer-card';
+
+   const title=document.createElement('h3');
+
+   title.textContent=order.service_name;
+
+   const details=document.createElement('p');
+
+   details.textContent='Customer: '+(customer.full_name||'Unknown')+' | Email: '+(customer.email||'N/A');
+
+   const phone=document.createElement('p');
+
+   phone.textContent='Phone: '+(customer.phone||'N/A');
+
+   const info=document.createElement('p');
+
+   info.textContent='Department: '+order.service_type+' | Quantity: '+order.quantity+' | Amount: ₦'+Number(order.amount).toFixed(2);
+
+   const status=document.createElement('p');
+
+   status.textContent='Current status: '+order.status;
+
+   const select=document.createElement('select');
+
+   select.className='currency';
+
+   select.style.width='100%';
+
+   ['Pending','Processing','Completed','Cancelled'].forEach(value=>{
+
+    const option=document.createElement('option');
+
+    option.value=value;
+
+    option.textContent=value;
+
+    if(order.status===value)option.selected=true;
+
+    select.appendChild(option);
+
+   });
+
+   const button=document.createElement('button');
+
+   button.className='btn';
+
+   button.style.marginTop='12px';
+
+   button.textContent='Update status';
+
+   button.onclick=async()=>{
+
+    button.disabled=true;
+
+    button.textContent='Updating...';
+
+    try{
+
+     const {error}=await supabaseClient.from('orders').update({status:select.value}).eq('id',order.id);
+
+     if(error)throw error;
+
+     message.textContent='Order status updated successfully.';
+
+     await loadOrders();
+
+     await loadAdminPanel(user);
+
+    }catch(error){
+
+     message.textContent='Could not update order status: '+error.message;
+
+     button.disabled=false;
+
+     button.textContent='Update status';
+
     }
+
+   };
+
+   box.append(title,details,phone,info,status,select,button);
+
+   list.appendChild(box);
+
+  });
+
+ }catch(error){
+
+  message.textContent='Admin dashboard error: '+error.message;
+
+  customersList.textContent='Could not load customer information.';
+
+  list.textContent='Could not load customer orders.';
+
+ }
+
 }
-// ======================================
-// SHOW CUSTOMER DASHBOARD
-// ======================================
-async function showDashboard(user) {
-    currentUser = user;
-    dashboardModal.classList.add('open');
-    await loadProfile();
-    await loadOrders();
-    await loadAdminPanel(user);
+
+async function signOut(){
+
+ const {error}=await supabaseClient.auth.signOut();
+
+ dashboardModal.classList.remove('open');
+
+ currentUser=null;
+
+ if(error)alert('Sign-out error: '+error.message);
+
 }
-// ======================================
-// OPEN CUSTOMER DASHBOARD
-// ======================================
-async function openDashboard() {
-    const { data, error } = await supabaseClient.auth.getUser();
-    if (error || !data.user) {
-        openModal('login');
-        return;
-    }
+
+document.getElementById('accountForm').addEventListener('submit',async function(e){
+
+ e.preventDefault();
+
+ const submit=document.getElementById('accountSubmit');
+
+ const message=document.getElementById('accountMessage');
+
+ const email=document.getElementById('accountEmail').value.trim();
+
+ const password=document.getElementById('accountPassword').value;
+
+ submit.disabled=true;
+
+ submit.textContent='Please wait...';
+
+ message.textContent='Connecting securely...';
+
+ try{
+
+  if(currentTab==='signup'){
+
+   const fullName=document.getElementById('fullName').value.trim();
+
+   const phone=document.getElementById('phone').value.trim();
+
+   const {data,error}=await supabaseClient.auth.signUp({
+
+    email,password,
+
+    options:{data:{full_name:fullName,phone:phone}}
+
+   });
+
+   if(error)throw error;
+
+   if(data.session&&data.user){
+
+    await ensureProfile(data.user);
+
+    closeModal();
+
     await showDashboard(data.user);
-}
-// ======================================
-// UPDATE CUSTOMER PROFILE
-// ======================================
-document.getElementById('profileForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    if (!currentUser) return;
-    const button = document.getElementById('saveProfileBtn');
-    const message = document.getElementById('profileMessage');
-    const fullName = document.getElementById('profileName').value.trim();
-    const phone = document.getElementById('profilePhone').value.trim();
-    if (!fullName || !phone) {
-        message.textContent = 'Please enter your full name and phone number.';
-        return;
-    }
-    button.disabled = true;
-    button.textContent = 'Saving...';
-    message.textContent = 'Updating your profile...';
-    try {
-        const { data, error } = await supabaseClient
-            .from('profiles')
-            .update({
-                full_name: fullName,
-                phone: phone
-            })
-            .eq('id', currentUser.id)
-            .select()
-            .single();
-        if (error) throw error;
-        document.getElementById('welcomeName').textContent = data.full_name;
-        message.textContent = 'Your profile has been updated successfully!';
-    } catch (error) {
-        message.textContent = 'Update failed: ' + error.message;
-    } finally {
-        button.disabled = false;
-        button.textContent = 'Save changes';
-    }
+
+   }else{
+
+    message.textContent='Registration submitted! Check your email for a confirmation link. After confirming, return here and log in to access your profile.';
+
+   }
+
+  }else{
+
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+
+   if(error)throw error;
+
+   closeModal();
+
+   await showDashboard(data.user);
+
+  }
+
+ }catch(error){
+
+  message.textContent=error.message||'Something went wrong. Please try again.';
+
+ }finally{
+
+  submit.disabled=false;
+
+  submit.textContent=currentTab==='signup'?'Create account':'Log in';
+
+ }
+
 });
-// ======================================
-// ORDER SERVICE OPTIONS
-// ======================================
-const orderType = document.getElementById('orderType');
-const orderService = document.getElementById('orderService');
-orderType.addEventListener('change', function() {
-    const services = orderType.value === 'Virtual Numbers'
-        ? [
-            'Temporary SMS',
-            'Long-term numbers',
-            'Multiple countries'
-        ]
-        : [
-            'TikTok promotion',
-            'Instagram growth',
-            'YouTube promotion',
-            'Facebook promotion',
-            'X promotion',
-            'Custom campaign'
-        ];
-    orderService.innerHTML = '';
-    services.forEach(service => {
-        const option = document.createElement('option');
-        option.value = service;
-        option.textContent = service;
-        orderService.appendChild(option);
-    });
+
+supabaseClient.auth.onAuthStateChange(event=>{
+
+ if(event==='SIGNED_OUT'){
+
+  currentUser=null;
+
+  dashboardModal.classList.remove('open');
+
+ }
+
 });
-// ======================================
-// SUBMIT CUSTOMER ORDER
-// ======================================
-document.getElementById('orderForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const button = document.getElementById('placeOrderBtn');
-    const message = document.getElementById('orderMessage');
-    if (!currentUser) {
-        message.textContent = 'Please log in before placing an order.';
-        return;
-    }
-    const serviceType = orderType.value;
-    const serviceName = orderService.value;
-    const quantity = Number(document.getElementById('orderQuantity').value);
-    const target = document.getElementById('orderTarget').value.trim();
-    if (!Number.isInteger(quantity) || quantity < 1) {
-        message.textContent = 'Please enter a valid quantity.';
-        return;
-    }
-    button.disabled = true;
-    button.textContent = 'Submitting...';
-    message.textContent = 'Saving your order...';
-    try {
-        const { error } = await supabaseClient
-            .from('orders')
-            .insert({
-                user_id: currentUser.id,
-                service_type: serviceType,
-                service_name: serviceName,
-                quantity: quantity,
-                target_link: target || null,
-                amount: 0
-            });
-        if (error) throw error;
-        message.textContent = 'Your order has been submitted successfully!';
-        document.getElementById('orderForm').reset();
-        orderType.dispatchEvent(new Event('change'));
-        await loadOrders();
-    } catch (error) {
-        message.textContent = 'Order submission failed: ' + error.message;
-    } finally {
-        button.disabled = false;
-        button.textContent = 'Submit order';
-    }
+
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+
+dashboardModal.addEventListener('click',e=>{
+
+ if(e.target===dashboardModal)dashboardModal.classList.remove('open');
+
 });
-// ======================================
-// LOAD CUSTOMER ORDERS
-// ======================================
-async function loadOrders() {
-    if (!currentUser) return;
-    const ordersList = document.getElementById('ordersList');
-    ordersList.textContent = 'Loading your orders...';
-    try {
-        const { data, error } = await supabaseClient
-            .from('orders')
-            .select('*')
-            .eq('user_id', currentUser.id)
-            .order('created_at', { ascending: false });
-        if (error) throw error;
-        document.getElementById('customerTotalOrders').textContent =
-            data ? data.length : 0;
-        ordersList.innerHTML = '';
-        if (!data || data.length === 0) {
-            ordersList.textContent = 'You have not placed any orders yet.';
-            return;
-        }
-        data.forEach(order => {
-            const box = document.createElement('div');
-            box.className = 'metric';
-            const title = document.createElement('strong');
-            title.textContent = order.service_name;
-            const department = document.createElement('p');
-            department.textContent = 'Department: ' + order.service_type;
-            const quantity = document.createElement('p');
-            quantity.textContent = 'Quantity: ' + order.quantity;
-            const status = document.createElement('p');
-            status.textContent = 'Status: ' + order.status;
-            const amount = document.createElement('p');
-            amount.textContent = 'Amount: ₦' + Number(order.amount).toFixed(2);
-            const date = document.createElement('small');
-            date.textContent = 'Submitted: ' +
-                new Date(order.created_at).toLocaleString();
-            box.append(title, department, quantity, status, amount, date);
-            ordersList.appendChild(box);
-        });
-    } catch (error) {
-        ordersList.textContent = 'Could not load orders: ' + error.message;
-    }
-}
-// ======================================
-// LOAD ADMIN DASHBOARD
-// ======================================
-async function loadAdminPanel(user) {
-    const panel = document.getElementById('adminPanel');
-    const list = document.getElementById('adminOrdersList');
-    const message = document.getElementById('adminMessage');
-    panel.classList.add('hidden');
-    message.textContent = '';
-    try {
-        const { data: admin, error: adminError } = await supabaseClient
-            .from('admin_users')
-            .select('user_id')
-            .eq('user_id', user.id)
-            .maybeSingle();
-        if (adminError) throw adminError;
-        if (!admin) return;
-        panel.classList.remove('hidden');
-        list.innerHTML = '<p class="notice">Loading orders...</p>';
-        const { data: orders, error: ordersError } = await supabaseClient
-            .from('orders')
-            .select('*')
-            .order('created_at', { ascending: false });
-        if (ordersError) throw ordersError;
-        const { data: profiles, error: profilesError } = await supabaseClient
-            .from('profiles')
-            .select('id, full_name, phone, email');
-        if (profilesError) throw profilesError;
-        const customers = {};
-        (profiles || []).forEach(profile => {
-            customers[profile.id] = profile;
-        });
-        const allOrders = orders || [];
-        document.getElementById('adminTotalOrders').textContent =
-            allOrders.length;
-        document.getElementById('adminPendingOrders').textContent =
-            allOrders.filter(o => o.status === 'Pending').length;
-        document.getElementById('adminCompletedOrders').textContent =
-            allOrders.filter(o => o.status === 'Completed').length;
-        list.innerHTML = '';
-        if (allOrders.length === 0) {
-            list.textContent = 'No customer orders yet.';
-            return;
-        }
-        allOrders.forEach(order => {
-            const customer = customers[order.user_id] || {};
-            const box = document.createElement('div');
-            box.className = 'profile-box';
-            const details = document.createElement('p');
-            details.textContent =
-                'Customer: ' + (customer.full_name || 'Unknown') +
-                ' | Email: ' + (customer.email || 'N/A') +
-                ' | Phone: ' + (customer.phone || 'N/A') +
-                ' | Service: ' + order.service_name +
-                ' | Quantity: ' + order.quantity +
-                ' | Amount: ₦' + Number(order.amount).toFixed(2) +
-                ' | Status: ' + order.status;
-            const select = document.createElement('select');
-            select.className = 'currency';
-            select.style.width = '100%';
-            select.style.marginTop = '10px';
-            ['Pending', 'Processing', 'Completed', 'Cancelled'].forEach(status => {
-                const option = document.createElement('option');
-                option.value = status;
-                option.textContent = status;
-                if (order.status === status) {
-                    option.selected = true;
-                }
-                select.appendChild(option);
-            });
-            const button = document.createElement('button');
-            button.className = 'btn';
-            button.textContent = 'Update status';
-            button.style.marginTop = '12px';
-            button.onclick = async () => {
-                button.disabled = true;
-                button.textContent = 'Updating...';
-                try {
-                    const { error } = await supabaseClient
-                        .from('orders')
-                        .update({ status: select.value })
-                        .eq('id', order.id);
-                    if (error) throw error;
-                    message.textContent = 'Order status updated successfully.';
-                    await loadOrders();
-                    await loadAdminPanel(user);
-                } catch (error) {
-                    message.textContent =
-                        'Could not update order status: ' + error.message;
-                    button.disabled = false;
-                    button.textContent = 'Update status';
-                }
-            };
-            box.appendChild(details);
-            box.appendChild(select);
-            box.appendChild(button);
-            list.appendChild(box);
-        });
-    } catch (error) {
-        message.textContent = 'Admin dashboard error: ' + error.message;
-        list.textContent = 'Could not load customer orders.';
-    }
-}
-// ======================================
-// SIGN OUT
-// ======================================
-async function signOut() {
-    const { error } = await supabaseClient.auth.signOut();
-    dashboardModal.classList.remove('open');
-    currentUser = null;
-    if (error) {
-        alert('Sign-out error: ' + error.message);
-    }
-}
-// ======================================
-// REGISTRATION AND LOGIN
-// ======================================
-document.getElementById('accountForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const submit = document.getElementById('accountSubmit');
-    const message = document.getElementById('accountMessage');
-    const email = document.getElementById('accountEmail').value.trim();
-    const password = document.getElementById('accountPassword').value;
-    submit.disabled = true;
-    submit.textContent = 'Please wait...';
-    message.textContent = 'Connecting securely...';
-    try {
-        if (currentTab === 'signup') {
-            const fullName = document.getElementById('fullName').value.trim();
-            const phone = document.getElementById('phone').value.trim();
-            const { data, error } = await supabaseClient.auth.signUp({
-                email,
-                password,
-                options: {
-                    data: {
-                        full_name: fullName,
-                        phone: phone
-                    }
-                }
-            });
-            if (error) throw error;
-            if (data.session && data.user) {
-                await ensureProfile(data.user);
-                closeModal();
-                await showDashboard(data.user);
-            } else {
-                message.textContent =
-                    'Registration submitted! Check your email for a confirmation link. After confirming, return here and log in to access your profile.';
-            }
-        } else {
-            const { data, error } = await supabaseClient.auth.signInWithPassword({
-                email,
-                password
-            });
-            if (error) throw error;
-            closeModal();
-            await showDashboard(data.user);
-        }
-    } catch (error) {
-        message.textContent =
-            error.message || 'Something went wrong. Please try again.';
-    } finally {
-        submit.disabled = false;
-        submit.textContent =
-            currentTab === 'signup' ? 'Create account' : 'Log in';
-    }
+
+document.getElementById('currency').addEventListener('change',e=>{
+
+ document.getElementById('currency').value=e.target.value;
+
 });
-// ======================================
-// AUTHENTICATION SESSION
-// ======================================
-supabaseClient.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_OUT') {
-        currentUser = null;
-        dashboardModal.classList.remove('open');
-    }
-});
-// ======================================
-// CLOSE MODALS
-// ======================================
-modal.addEventListener('click', e => {
-    if (e.target === modal) closeModal();
-});
-dashboardModal.addEventListener('click', e => {
-    if (e.target === dashboardModal) {
-        dashboardModal.classList.remove('open');
-    }
-});
-// ======================================
-// CURRENCY SELECTOR
-// ======================================
-document.getElementById('currency').addEventListener('change', e => {
-    document.getElementById('currency').value = e.target.value;
-});
+
 </script>
+
 </body>
+
 </html>
