@@ -838,6 +838,8 @@ dashboardModal.classList.add('open');
 
 await loadProfile();
 
+await loadOrders();
+
 }
 
 async function openDashboard() {
@@ -931,7 +933,227 @@ button.textContent = 'Save changes';
 }
 
 });
+// ======================================
 
+// SUPABASE ORDER SYSTEM
+
+// ======================================
+
+const orderType = document.getElementById('orderType');
+
+const orderService = document.getElementById('orderService');
+
+orderType.addEventListener('change', function() {
+
+    const services = orderType.value === 'Virtual Numbers'
+
+        ? [
+
+            'Temporary SMS',
+
+            'Long-term numbers',
+
+            'Multiple countries'
+
+        ]
+
+        : [
+
+            'TikTok promotion',
+
+            'Instagram growth',
+
+            'YouTube promotion',
+
+            'Facebook promotion',
+
+            'X promotion',
+
+            'Custom campaign'
+
+        ];
+
+    orderService.innerHTML = '';
+
+    services.forEach(service => {
+
+        const option = document.createElement('option');
+
+        option.value = service;
+
+        option.textContent = service;
+
+        orderService.appendChild(option);
+
+    });
+
+});
+
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
+
+    e.preventDefault();
+
+    const button = document.getElementById('placeOrderBtn');
+
+    const message = document.getElementById('orderMessage');
+
+    if (!currentUser) {
+
+        message.textContent = 'Please log in before placing an order.';
+
+        return;
+
+    }
+
+    const serviceType = orderType.value;
+
+    const serviceName = orderService.value;
+
+    const quantity = Number(document.getElementById('orderQuantity').value);
+
+    const target = document.getElementById('orderTarget').value.trim();
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+
+        message.textContent = 'Please enter a valid quantity.';
+
+        return;
+
+    }
+
+    button.disabled = true;
+
+    button.textContent = 'Submitting...';
+
+    message.textContent = 'Saving your order...';
+
+    try {
+
+        const { error } = await supabaseClient
+
+            .from('orders')
+
+            .insert({
+
+                user_id: currentUser.id,
+
+                service_type: serviceType,
+
+                service_name: serviceName,
+
+                quantity: quantity,
+
+                target_link: target || null,
+
+                amount: 0
+
+            });
+
+        if (error) throw error;
+
+        message.textContent = 'Your order has been submitted successfully!';
+
+        document.getElementById('orderForm').reset();
+
+        orderType.dispatchEvent(new Event('change'));
+
+        await loadOrders();
+
+    } catch(error) {
+
+        message.textContent = 'Order submission failed: ' + error.message;
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = 'Submit order';
+
+    }
+
+});// ======================================
+
+// LOAD CUSTOMER ORDERS
+
+// ======================================
+
+async function loadOrders() {
+
+    if (!currentUser) return;
+
+    const ordersList = document.getElementById('ordersList');
+
+    ordersList.textContent = 'Loading your orders...';
+
+    try {
+
+        const { data, error } = await supabaseClient
+
+            .from('orders')
+
+            .select('*')
+
+            .eq('user_id', currentUser.id)
+
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        ordersList.innerHTML = '';
+
+        if (!data || data.length === 0) {
+
+            ordersList.textContent = 'You have not placed any orders yet.';
+
+            return;
+
+        }
+
+        data.forEach(order => {
+
+            const box = document.createElement('div');
+
+            box.className = 'metric';
+
+            const title = document.createElement('strong');
+
+            title.textContent = order.service_name;
+
+            const department = document.createElement('p');
+
+            department.textContent = 'Department: ' + order.service_type;
+
+            const quantity = document.createElement('p');
+
+            quantity.textContent = 'Quantity: ' + order.quantity;
+
+            const status = document.createElement('p');
+
+            status.textContent = 'Status: ' + order.status;
+
+            const amount = document.createElement('p');
+
+            amount.textContent = 'Amount: ₦' + Number(order.amount).toFixed(2);
+
+            const date = document.createElement('small');
+
+            date.textContent = 'Submitted: ' +
+
+                new Date(order.created_at).toLocaleString();
+
+            box.append(title, department, quantity, status, amount, date);
+
+            ordersList.appendChild(box);
+
+        });
+
+    } catch(error) {
+
+        ordersList.textContent = 'Could not load orders: ' + error.message;
+
+    }
+
+}
 // ======================================
 
 // SIGN OUT
