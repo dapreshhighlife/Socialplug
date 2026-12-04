@@ -270,7 +270,13 @@ h1{letter-spacing:-2px}
 
 <section id="social"><div class="wrap">
 
-<div class="department"><div><h2>Social media services</h2><p class="sub">Plan campaigns and improve your online presence with platform-compliant support.</p></div><span class="label">DEPARTMENT 01</span></div>
+<div class="department">
+
+<div><h2>Social media services</h2><p class="sub">Plan campaigns and improve your online presence with platform-compliant support.</p></div>
+
+<span class="label">DEPARTMENT 01</span>
+
+</div>
 
 <div class="grid">
 
@@ -294,7 +300,13 @@ h1{letter-spacing:-2px}
 
 <section id="numbers"><div class="wrap">
 
-<div class="department"><div><h2>Virtual phone numbers</h2><p class="sub">Explore temporary SMS numbers and longer-term virtual number rentals, subject to country and provider support.</p></div><span class="label">DEPARTMENT 02</span></div>
+<div class="department">
+
+<div><h2>Virtual phone numbers</h2><p class="sub">Explore temporary SMS numbers and longer-term virtual number rentals, subject to country and provider support.</p></div>
+
+<span class="label">DEPARTMENT 02</span>
+
+</div>
 
 <div class="grid">
 
@@ -420,13 +432,69 @@ h1{letter-spacing:-2px}
 
 <div class="dash-grid">
 
-<div class="dash-stat"><small>Wallet balance</small><strong>₦0.00</strong><small class="sub">Wallet not connected</small></div>
+<div class="dash-stat">
 
-<div class="dash-stat"><small>Total orders</small><strong id="customerTotalOrders">0</strong><small class="sub">Your submitted orders</small></div>
+<small>Wallet balance</small>
 
-<div class="dash-stat"><small>Account status</small><strong>Active</strong><small class="sub">Signed in</small></div>
+<strong id="customerWalletBalance">₦0.00</strong>
+
+<small class="sub" id="walletStatus">Loading wallet...</small>
 
 </div>
+
+<div class="dash-stat">
+
+<small>Total orders</small>
+
+<strong id="customerTotalOrders">0</strong>
+
+<small class="sub">Your submitted orders</small>
+
+</div>
+
+<div class="dash-stat">
+
+<small>Account status</small>
+
+<strong>Active</strong>
+
+<small class="sub">Signed in</small>
+
+</div>
+
+</div>
+
+<!-- CUSTOMER WALLET -->
+
+<div class="profile-box">
+
+<h3>My wallet 💰</h3>
+
+<p class="sub">View your current wallet balance and transaction history.</p>
+
+<div class="metric">
+
+<small>Available balance</small>
+
+<strong id="walletMainBalance">₦0.00</strong>
+
+<p class="notice">Your wallet balance is securely retrieved from your SocialPlug account.</p>
+
+</div>
+
+<h3 style="margin-top:22px">Wallet transactions</h3>
+
+<div id="walletTransactions">
+
+<p class="notice">Loading your transactions...</p>
+
+</div>
+
+<p class="message" id="walletMessage" role="status"></p>
+
+</div>
+
+<!-- PROFILE -->
 
 <div class="profile-box">
 
@@ -461,6 +529,8 @@ h1{letter-spacing:-2px}
 </form>
 
 </div>
+
+<!-- PLACE ORDER -->
 
 <div class="profile-box">
 
@@ -514,6 +584,8 @@ h1{letter-spacing:-2px}
 
 </div>
 
+<!-- MY ORDERS -->
+
 <div class="profile-box">
 
 <h3>My orders</h3>
@@ -532,7 +604,7 @@ h1{letter-spacing:-2px}
 
 <h3>SocialPlug Admin Dashboard</h3>
 
-<p class="sub">Manage customer accounts and orders.</p>
+<p class="sub">Manage customer accounts, wallets and orders.</p>
 
 <div class="dash-grid">
 
@@ -546,7 +618,7 @@ h1{letter-spacing:-2px}
 
 <h3>Customer Management</h3>
 
-<p class="sub">View registered customers and their account information.</p>
+<p class="sub">View registered customers, their account information and wallet balances.</p>
 
 <div id="adminCustomersList"><p class="notice">Customer accounts will appear here.</p></div>
 
@@ -580,6 +652,18 @@ let currentTab='signup';
 
 let currentUser=null;
 
+function formatMoney(amount){
+
+ return '₦'+Number(amount||0).toLocaleString('en-NG',{
+
+  minimumFractionDigits:2,
+
+  maximumFractionDigits:2
+
+ });
+
+}
+
 function openModal(tab='signup'){
 
  modal.classList.add('open');
@@ -588,7 +672,11 @@ function openModal(tab='signup'){
 
 }
 
-function closeModal(){modal.classList.remove('open');}
+function closeModal(){
+
+ modal.classList.remove('open');
+
+}
 
 function showTab(tab){
 
@@ -620,7 +708,15 @@ async function ensureProfile(user){
 
  const metadata=user.user_metadata||{};
 
- const {data:existing,error:fetchError}=await supabaseClient.from('profiles').select('*').eq('id',user.id).maybeSingle();
+ const {data:existing,error:fetchError}=await supabaseClient
+
+  .from('profiles')
+
+  .select('*')
+
+  .eq('id',user.id)
+
+  .maybeSingle();
 
  if(fetchError)throw fetchError;
 
@@ -668,7 +764,145 @@ async function loadProfile(){
 
   message.textContent='';
 
- }catch(error){message.textContent='Profile loading error: '+error.message;}
+ }catch(error){
+
+  message.textContent='Profile loading error: '+error.message;
+
+ }
+
+}
+
+/* CUSTOMER WALLET */
+
+async function loadWallet(){
+
+ if(!currentUser)return;
+
+ const balanceDisplay=document.getElementById('customerWalletBalance');
+
+ const mainBalance=document.getElementById('walletMainBalance');
+
+ const status=document.getElementById('walletStatus');
+
+ const transactions=document.getElementById('walletTransactions');
+
+ const message=document.getElementById('walletMessage');
+
+ balanceDisplay.textContent='Loading...';
+
+ mainBalance.textContent='Loading...';
+
+ status.textContent='Connecting to wallet...';
+
+ transactions.textContent='Loading transactions...';
+
+ message.textContent='';
+
+ try{
+
+  const {data:wallet,error:walletError}=await supabaseClient
+
+   .from('wallets')
+
+   .select('balance,currency')
+
+   .eq('user_id',currentUser.id)
+
+   .maybeSingle();
+
+  if(walletError)throw walletError;
+
+  if(!wallet){
+
+   balanceDisplay.textContent='₦0.00';
+
+   mainBalance.textContent='₦0.00';
+
+   status.textContent='Wallet record not found';
+
+   transactions.textContent='Your wallet record could not be found. Please contact support.';
+
+   return;
+
+  }
+
+  const balance=formatMoney(wallet.balance);
+
+  balanceDisplay.textContent=balance;
+
+  mainBalance.textContent=balance;
+
+  status.textContent='Wallet connected';
+
+  const {data:history,error:historyError}=await supabaseClient
+
+   .from('wallet_transactions')
+
+   .select('id,type,amount,status,description,created_at,reference')
+
+   .eq('user_id',currentUser.id)
+
+   .order('created_at',{ascending:false})
+
+   .limit(30);
+
+  if(historyError)throw historyError;
+
+  transactions.innerHTML='';
+
+  if(!history||history.length===0){
+
+   transactions.textContent='No wallet transactions yet.';
+
+   return;
+
+  }
+
+  history.forEach(transaction=>{
+
+   const box=document.createElement('div');
+
+   box.className='metric';
+
+   const title=document.createElement('strong');
+
+   title.textContent=(transaction.type||'Transaction').replace(/_/g,' ').toUpperCase();
+
+   const amount=document.createElement('p');
+
+   amount.textContent='Amount: '+formatMoney(transaction.amount);
+
+   const transactionStatus=document.createElement('p');
+
+   transactionStatus.textContent='Status: '+transaction.status;
+
+   const description=document.createElement('p');
+
+   description.textContent=transaction.description||'No additional details';
+
+   const date=document.createElement('small');
+
+   date.textContent='Date: '+new Date(transaction.created_at).toLocaleString();
+
+   box.append(title,amount,transactionStatus,description,date);
+
+   transactions.appendChild(box);
+
+  });
+
+ }catch(error){
+
+  balanceDisplay.textContent='Unavailable';
+
+  mainBalance.textContent='Unavailable';
+
+  status.textContent='Wallet loading issue';
+
+  transactions.textContent='Could not load wallet transactions.';
+
+  message.textContent='Wallet error: '+error.message;
+
+ }
 
 }
 
@@ -680,6 +914,8 @@ async function showDashboard(user){
 
  await loadProfile();
 
+ await loadWallet();
+
  await loadOrders();
 
  await loadAdminPanel(user);
@@ -690,11 +926,19 @@ async function openDashboard(){
 
  const {data,error}=await supabaseClient.auth.getUser();
 
- if(error||!data.user){openModal('login');return;}
+ if(error||!data.user){
+
+  openModal('login');
+
+  return;
+
+ }
 
  await showDashboard(data.user);
 
 }
+
+/* PROFILE UPDATE */
 
 document.getElementById('profileForm').addEventListener('submit',async function(e){
 
@@ -710,7 +954,13 @@ document.getElementById('profileForm').addEventListener('submit',async function(
 
  const phone=document.getElementById('profilePhone').value.trim();
 
- if(!fullName||!phone){message.textContent='Please enter your full name and phone number.';return;}
+ if(!fullName||!phone){
+
+  message.textContent='Please enter your full name and phone number.';
+
+  return;
+
+ }
 
  button.disabled=true;
 
@@ -722,7 +972,9 @@ document.getElementById('profileForm').addEventListener('submit',async function(
 
   const {data,error}=await supabaseClient.from('profiles').update({
 
-   full_name:fullName,phone:phone
+   full_name:fullName,
+
+   phone:phone
 
   }).eq('id',currentUser.id).select().single();
 
@@ -734,11 +986,21 @@ document.getElementById('profileForm').addEventListener('submit',async function(
 
   await loadAdminPanel(currentUser);
 
- }catch(error){message.textContent='Update failed: '+error.message;}
+ }catch(error){
 
- finally{button.disabled=false;button.textContent='Save changes';}
+  message.textContent='Update failed: '+error.message;
+
+ }finally{
+
+  button.disabled=false;
+
+  button.textContent='Save changes';
+
+ }
 
 });
+
+/* ORDER FORM */
 
 const orderType=document.getElementById('orderType');
 
@@ -748,9 +1010,9 @@ orderType.addEventListener('change',function(){
 
  const services=orderType.value==='Virtual Numbers'
 
- ?['Temporary SMS','Long-term numbers','Multiple countries']
+  ?['Temporary SMS','Long-term numbers','Multiple countries']
 
- :['TikTok promotion','Instagram growth','YouTube promotion','Facebook promotion','X promotion','Custom campaign'];
+  :['TikTok promotion','Instagram growth','YouTube promotion','Facebook promotion','X promotion','Custom campaign'];
 
  orderService.innerHTML='';
 
@@ -776,11 +1038,23 @@ document.getElementById('orderForm').addEventListener('submit',async function(e)
 
  const message=document.getElementById('orderMessage');
 
- if(!currentUser){message.textContent='Please log in before placing an order.';return;}
+ if(!currentUser){
+
+  message.textContent='Please log in before placing an order.';
+
+  return;
+
+ }
 
  const quantity=Number(document.getElementById('orderQuantity').value);
 
- if(!Number.isInteger(quantity)||quantity<1){message.textContent='Please enter a valid quantity.';return;}
+ if(!Number.isInteger(quantity)||quantity<1){
+
+  message.textContent='Please enter a valid quantity.';
+
+  return;
+
+ }
 
  button.disabled=true;
 
@@ -818,11 +1092,21 @@ document.getElementById('orderForm').addEventListener('submit',async function(e)
 
   await loadAdminPanel(currentUser);
 
- }catch(error){message.textContent='Order submission failed: '+error.message;}
+ }catch(error){
 
- finally{button.disabled=false;button.textContent='Submit order';}
+  message.textContent='Order submission failed: '+error.message;
+
+ }finally{
+
+  button.disabled=false;
+
+  button.textContent='Submit order';
+
+ }
 
 });
+
+/* CUSTOMER ORDER HISTORY */
 
 async function loadOrders(){
 
@@ -834,7 +1118,15 @@ async function loadOrders(){
 
  try{
 
-  const {data,error}=await supabaseClient.from('orders').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+  const {data,error}=await supabaseClient
+
+   .from('orders')
+
+   .select('*')
+
+   .eq('user_id',currentUser.id)
+
+   .order('created_at',{ascending:false});
 
   if(error)throw error;
 
@@ -842,7 +1134,13 @@ async function loadOrders(){
 
   ordersList.innerHTML='';
 
-  if(!data||data.length===0){ordersList.textContent='You have not placed any orders yet.';return;}
+  if(!data||data.length===0){
+
+   ordersList.textContent='You have not placed any orders yet.';
+
+   return;
+
+  }
 
   data.forEach(order=>{
 
@@ -876,11 +1174,15 @@ async function loadOrders(){
 
   });
 
- }catch(error){ordersList.textContent='Could not load orders: '+error.message;}
+ }catch(error){
+
+  ordersList.textContent='Could not load orders: '+error.message;
+
+ }
 
 }
 
-// ADMIN DASHBOARD AND CUSTOMER MANAGEMENT
+/* ADMIN DASHBOARD AND CUSTOMER MANAGEMENT */
 
 async function loadAdminPanel(user){
 
@@ -898,7 +1200,15 @@ async function loadAdminPanel(user){
 
  try{
 
-  const {data:admin,error:adminError}=await supabaseClient.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+  const {data:admin,error:adminError}=await supabaseClient
+
+   .from('admin_users')
+
+   .select('user_id')
+
+   .eq('user_id',user.id)
+
+   .maybeSingle();
 
   if(adminError)throw adminError;
 
@@ -910,11 +1220,13 @@ async function loadAdminPanel(user){
 
   list.textContent='Loading orders...';
 
-  const [profilesResult,ordersResult]=await Promise.all([
+  const [profilesResult,ordersResult,walletsResult]=await Promise.all([
 
    supabaseClient.from('profiles').select('id,full_name,phone,email'),
 
-   supabaseClient.from('orders').select('*').order('created_at',{ascending:false})
+   supabaseClient.from('orders').select('*').order('created_at',{ascending:false}),
+
+   supabaseClient.from('wallets').select('user_id,balance,currency')
 
   ]);
 
@@ -922,15 +1234,31 @@ async function loadAdminPanel(user){
 
   if(ordersResult.error)throw ordersResult.error;
 
+  if(walletsResult.error)throw walletsResult.error;
+
   const profiles=profilesResult.data||[];
 
   const orders=ordersResult.data||[];
 
+  const wallets=walletsResult.data||[];
+
   const customerMap={};
 
-  profiles.forEach(profile=>customerMap[profile.id]=profile);
+  const walletMap={};
 
-  // CUSTOMER MANAGEMENT LIST
+  profiles.forEach(profile=>{
+
+   customerMap[profile.id]=profile;
+
+  });
+
+  wallets.forEach(wallet=>{
+
+   walletMap[wallet.user_id]=wallet;
+
+  });
+
+  /* CUSTOMER MANAGEMENT */
 
   customersList.innerHTML='';
 
@@ -943,6 +1271,8 @@ async function loadAdminPanel(user){
    profiles.forEach(profile=>{
 
     const customerOrders=orders.filter(order=>order.user_id===profile.id);
+
+    const wallet=walletMap[profile.id];
 
     const card=document.createElement('div');
 
@@ -964,11 +1294,15 @@ async function loadAdminPanel(user){
 
     count.textContent='Total orders: '+customerOrders.length;
 
+    const balance=document.createElement('p');
+
+    balance.textContent='Wallet balance: '+(wallet?formatMoney(wallet.balance):'Wallet not found');
+
     const account=document.createElement('p');
 
     account.textContent='Customer ID: '+profile.id;
 
-    card.append(name,email,phone,count,account);
+    card.append(name,email,phone,count,balance,account);
 
     customersList.appendChild(card);
 
@@ -976,7 +1310,7 @@ async function loadAdminPanel(user){
 
   }
 
-  // ADMIN ORDER STATISTICS
+  /* ADMIN ORDER STATISTICS */
 
   document.getElementById('adminTotalOrders').textContent=orders.length;
 
@@ -984,7 +1318,7 @@ async function loadAdminPanel(user){
 
   document.getElementById('adminCompletedOrders').textContent=orders.filter(o=>o.status==='Completed').length;
 
-  // ALL CUSTOMER ORDERS
+  /* ALL CUSTOMER ORDERS */
 
   list.innerHTML='';
 
@@ -992,101 +1326,107 @@ async function loadAdminPanel(user){
 
    list.textContent='No customer orders yet.';
 
-   return;
+  }else{
 
-  }
+   orders.forEach(order=>{
 
-  orders.forEach(order=>{
+    const customer=customerMap[order.user_id]||{};
 
-   const customer=customerMap[order.user_id]||{};
+    const box=document.createElement('div');
 
-   const box=document.createElement('div');
+    box.className='customer-card';
 
-   box.className='customer-card';
+    const title=document.createElement('h3');
 
-   const title=document.createElement('h3');
+    title.textContent=order.service_name;
 
-   title.textContent=order.service_name;
+    const details=document.createElement('p');
 
-   const details=document.createElement('p');
+    details.textContent='Customer: '+(customer.full_name||'Unknown')+' | Email: '+(customer.email||'N/A');
 
-   details.textContent='Customer: '+(customer.full_name||'Unknown')+' | Email: '+(customer.email||'N/A');
+    const phone=document.createElement('p');
 
-   const phone=document.createElement('p');
+    phone.textContent='Phone: '+(customer.phone||'N/A');
 
-   phone.textContent='Phone: '+(customer.phone||'N/A');
+    const info=document.createElement('p');
 
-   const info=document.createElement('p');
+    info.textContent='Department: '+order.service_type+' | Quantity: '+order.quantity+' | Amount: ₦'+Number(order.amount).toFixed(2);
 
-   info.textContent='Department: '+order.service_type+' | Quantity: '+order.quantity+' | Amount: ₦'+Number(order.amount).toFixed(2);
+    const status=document.createElement('p');
 
-   const status=document.createElement('p');
+    status.textContent='Current status: '+order.status;
 
-   status.textContent='Current status: '+order.status;
+    const select=document.createElement('select');
 
-   const select=document.createElement('select');
+    select.className='currency';
 
-   select.className='currency';
+    select.style.width='100%';
 
-   select.style.width='100%';
+    ['Pending','Processing','Completed','Cancelled'].forEach(value=>{
 
-   ['Pending','Processing','Completed','Cancelled'].forEach(value=>{
+     const option=document.createElement('option');
 
-    const option=document.createElement('option');
+     option.value=value;
 
-    option.value=value;
+     option.textContent=value;
 
-    option.textContent=value;
+     if(order.status===value)option.selected=true;
 
-    if(order.status===value)option.selected=true;
+     select.appendChild(option);
 
-    select.appendChild(option);
+    });
+
+    const button=document.createElement('button');
+
+    button.className='btn';
+
+    button.style.marginTop='12px';
+
+    button.textContent='Update status';
+
+    button.onclick=async()=>{
+
+     button.disabled=true;
+
+     button.textContent='Updating...';
+
+     try{
+
+      const {error}=await supabaseClient
+
+       .from('orders')
+
+       .update({status:select.value})
+
+       .eq('id',order.id);
+
+      if(error)throw error;
+
+      message.textContent='Order status updated successfully.';
+
+      await loadOrders();
+
+      await loadAdminPanel(user);
+
+     }catch(error){
+
+      message.textContent='Could not update order status: '+error.message;
+
+      button.disabled=false;
+
+      button.textContent='Update status';
+
+     }
+
+    };
+
+    box.append(title,details,phone,info,status,select,button);
+
+    list.appendChild(box);
 
    });
 
-   const button=document.createElement('button');
-
-   button.className='btn';
-
-   button.style.marginTop='12px';
-
-   button.textContent='Update status';
-
-   button.onclick=async()=>{
-
-    button.disabled=true;
-
-    button.textContent='Updating...';
-
-    try{
-
-     const {error}=await supabaseClient.from('orders').update({status:select.value}).eq('id',order.id);
-
-     if(error)throw error;
-
-     message.textContent='Order status updated successfully.';
-
-     await loadOrders();
-
-     await loadAdminPanel(user);
-
-    }catch(error){
-
-     message.textContent='Could not update order status: '+error.message;
-
-     button.disabled=false;
-
-     button.textContent='Update status';
-
-    }
-
-   };
-
-   box.append(title,details,phone,info,status,select,button);
-
-   list.appendChild(box);
-
-  });
+  }
 
  }catch(error){
 
@@ -1100,6 +1440,8 @@ async function loadAdminPanel(user){
 
 }
 
+/* SIGN OUT */
+
 async function signOut(){
 
  const {error}=await supabaseClient.auth.signOut();
@@ -1111,6 +1453,8 @@ async function signOut(){
  if(error)alert('Sign-out error: '+error.message);
 
 }
+
+/* REGISTRATION AND LOGIN */
 
 document.getElementById('accountForm').addEventListener('submit',async function(e){
 
@@ -1140,7 +1484,9 @@ document.getElementById('accountForm').addEventListener('submit',async function(
 
    const {data,error}=await supabaseClient.auth.signUp({
 
-    email,password,
+    email,
+
+    password,
 
     options:{data:{full_name:fullName,phone:phone}}
 
@@ -1164,7 +1510,13 @@ document.getElementById('accountForm').addEventListener('submit',async function(
 
   }else{
 
-   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   const {data,error}=await supabaseClient.auth.signInWithPassword({
+
+    email,
+
+    password
+
+   });
 
    if(error)throw error;
 
@@ -1188,6 +1540,8 @@ document.getElementById('accountForm').addEventListener('submit',async function(
 
 });
 
+/* AUTHENTICATION STATE */
+
 supabaseClient.auth.onAuthStateChange(event=>{
 
  if(event==='SIGNED_OUT'){
@@ -1200,7 +1554,11 @@ supabaseClient.auth.onAuthStateChange(event=>{
 
 });
 
-modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+modal.addEventListener('click',e=>{
+
+ if(e.target===modal)closeModal();
+
+});
 
 dashboardModal.addEventListener('click',e=>{
 
