@@ -554,7 +554,73 @@ Cancel
 
 </form>
 
+</div><!-- CUSTOMER ORDERS -->
+
+<div class="profile-box">
+
+<h3>Place a new order</h3>
+
+<p class="sub">Choose a service and submit your request.</p>
+
+<form id="orderForm">
+
+<label for="orderType">Service department</label>
+
+<select id="orderType" class="currency" style="width:100%">
+
+<option value="Social Media">Social Media Services</option>
+
+<option value="Virtual Numbers">Virtual Number Services</option>
+
+</select>
+
+<label for="orderService">Choose service</label>
+
+<select id="orderService" class="currency" style="width:100%">
+
+<option value="TikTok promotion">TikTok promotion</option>
+
+<option value="Instagram growth">Instagram growth</option>
+
+<option value="YouTube promotion">YouTube promotion</option>
+
+<option value="Facebook promotion">Facebook promotion</option>
+
+<option value="X promotion">X promotion</option>
+
+<option value="Custom campaign">Custom campaign</option>
+
+</select>
+
+<label for="orderQuantity">Quantity</label>
+
+<input id="orderQuantity" type="number" min="1" value="1" required>
+
+<label for="orderTarget">Profile link or additional details</label>
+
+<input id="orderTarget" type="text" placeholder="Enter link or request details">
+
+<button class="btn" type="submit" id="placeOrderBtn" style="width:100%;margin-top:18px">
+
+Submit order
+
+</button>
+
+<p class="message" id="orderMessage" role="status"></p>
+
+</form>
+
 </div>
+
+<div class="profile-box">
+
+<h3>My orders</h3>
+
+<p class="sub">View and track your submitted requests.</p>
+
+<div id="ordersList">
+
+<p class="notice">Your orders will appear here
 
 </div>
 
