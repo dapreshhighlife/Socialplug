@@ -626,7 +626,55 @@ Submit order
 
 </div>
 
-</div>
+<<!-- SOCIALPLUG ADMIN DASHBOARD -->
+
+<div class="profile-box hidden" id="adminPanel">
+
+    <span class="tag">ADMINISTRATOR</span>
+
+    <h3>SocialPlug Admin Dashboard</h3>
+
+    <p class="sub">Manage customer orders and requests.</p>
+
+    <div class="dash-grid">
+
+        <div class="dash-stat">
+
+            <small>Total orders</small>
+
+            <strong id="adminTotalOrders">0</strong>
+
+        </div>
+
+        <div class="dash-stat">
+
+            <small>Pending orders</small>
+
+            <strong id="adminPendingOrders">0</strong>
+
+        </div>
+
+        <div class="dash-stat">
+
+            <small>Completed orders</small>
+
+            <strong id="adminCompletedOrders">0</strong>
+
+        </div>
+
+    </div>
+
+    <h3>All customer orders</h3>
+
+    <div id="adminOrdersList">
+
+        <p class="notice">Loading orders...</p>
+
+    </div>
+
+    <p class="message" id="adminMessage"></p>
+
+</div>/div>
 
 <script>
 
@@ -840,7 +888,7 @@ await loadProfile();
 
 await loadOrders();
 
-}
+}await loadAdminPanel(user);
 
 async function openDashboard() {
 
@@ -1152,6 +1200,160 @@ async function loadOrders() {
         ordersList.textContent = 'Could not load orders: ' + error.message;
 
     }
+
+}// LOAD ADMIN DASHBOARD
+
+async function loadAdminPanel(user) {
+
+    const panel = document.getElementById('adminPanel');
+
+    const list = document.getElementById('adminOrdersList');
+
+    const message = document.getElementById('adminMessage');
+
+    panel.classList.add('hidden');
+
+    const { data: admin } = await supabase
+
+        .from('admin_users')
+
+        .select('user_id')
+
+        .eq('user_id', user.id)
+
+        .maybeSingle();
+
+    if (!admin) return;
+
+    panel.classList.remove('hidden');
+
+    list.innerHTML = '<p class="notice">Loading orders...</p>';
+
+    const { data: orders, error } = await supabase
+
+        .from('orders')
+
+        .select('*')
+
+        .order('created_at', { ascending: false });
+
+    if (error) {
+
+        list.textContent = 'Could not load customer orders.';
+
+        return;
+
+    }
+
+    const { data: profiles } = await supabase
+
+        .from('profiles')
+
+        .select('id, full_name, phone, email');
+
+    const customers = {};
+
+    (profiles || []).forEach(profile => {
+
+        customers[profile.id] = profile;
+
+    });
+
+    const total = orders.length;
+
+    const pending = orders.filter(o => o.status === 'Pending').length;
+
+    const completed = orders.filter(o => o.status === 'Completed').length;
+
+    document.getElementById('adminTotalOrders').textContent = total;
+
+    document.getElementById('adminPendingOrders').textContent = pending;
+
+    document.getElementById('adminCompletedOrders').textContent = completed;
+
+    list.innerHTML = '';
+
+    if (!orders.length) {
+
+        list.textContent = 'No customer orders yet.';
+
+        return;
+
+    }
+
+    orders.forEach(order => {
+
+        const customer = customers[order.user_id] || {};
+
+        const box = document.createElement('div');
+
+        box.className = 'profile-box';
+
+        const details = document.createElement('p');
+
+        details.textContent =
+
+            'Customer: ' + (customer.full_name || 'Unknown') +
+
+            ' | Phone: ' + (customer.phone || 'N/A') +
+
+            ' | Service: ' + order.service_name +
+
+            ' | Status: ' + order.status;
+
+        const select = document.createElement('select');
+
+        ['Pending', 'Processing', 'Completed', 'Cancelled'].forEach(status => {
+
+            const option = document.createElement('option');
+
+            option.value = status;
+
+            option.textContent = status;
+
+            if (order.status === status) option.selected = true;
+
+            select.appendChild(option);
+
+        });
+
+        const button = document.createElement('button');
+
+        button.textContent = 'Update status';
+
+        button.onclick = async () => {
+
+            const { error } = await supabase
+
+                .from('orders')
+
+                .update({ status: select.value })
+
+                .eq('id', order.id);
+
+            if (error) {
+
+                message.textContent = 'Could not update order status.';
+
+            } else {
+
+                message.textContent = 'Order status updated successfully.';
+
+                loadAdminPanel(user);
+
+            }
+
+        };
+
+        box.appendChild(details);
+
+        box.appendChild(select);
+
+        box.appendChild(button);
+
+        list.appendChild(box);
+
+    });
 
 }
 // ======================================
