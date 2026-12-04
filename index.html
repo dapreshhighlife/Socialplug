@@ -1,126 +1,1051 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="description" content="SocialPlug — social media campaign support and virtual number services.">
+
 <title>SocialPlug | Digital services, made simple</title>
+
 <style>
+
 :root{--bg:#090a12;--panel:#121421;--text:#f5f6ff;--muted:#a5a9bf;--purple:#8b5cf6;--blue:#4f8cff;--line:#292d43;--green:#39d6a3}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#211644 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{margin:0;background:radial-gradient(circle at 80% 0%,#211644 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+
+a{color:inherit;text-decoration:none}
+
+.wrap{width:min(1120px,92%);margin:auto}
+
 header{height:76px;display:flex;align-items:center;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#090a12ed;backdrop-filter:blur(14px);z-index:5}
-nav{display:flex;align-items:center;justify-content:space-between;width:100%}.logo{font-size:1.4rem;font-weight:850}.logo span{color:#a78bfa}.navright{display:flex;align-items:center;gap:15px}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.93rem}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;cursor:pointer;color:white;background:linear-gradient(110deg,var(--purple),var(--blue))}.btn.secondary{background:#20243a;border:1px solid var(--line)}.currency{background:#171a29;color:white;border:1px solid var(--line);padding:10px;border-radius:10px}
-.hero{padding:78px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}.tag,.label{display:inline-block;border:1px solid #8b5cf655;background:#8b5cf61a;color:#c4b5fd;padding:7px 12px;border-radius:30px;font-size:.82rem;font-weight:700}h1{font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.03;letter-spacing:-3px;margin:20px 0}.gradient{background:linear-gradient(100deg,#c4b5fd,#72a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);font-size:1.1rem;max-width:560px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.preview,.card,.modalbox,.dash-shell{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.preview{background:linear-gradient(145deg,#1b1c31,#10121e)}.preview-top{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:18px}.status{color:var(--green)}.metric,.mini,.dash-stat{background:#ffffff08;border:1px solid #ffffff10;border-radius:14px;padding:16px;margin:10px 0}.metric strong,.mini b{display:block;font-size:1.2rem}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini small,.metric small,.sub,.card p,.notice,footer{color:var(--muted)}section{padding:48px 0}.department{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:18px}h2{font-size:2rem;margin:0}.sub{margin:8px 0 0}.grid,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card h3{margin:12px 0 5px}.card p{font-size:.93rem}.icon{font-size:1.4rem}.cta{background:linear-gradient(110deg,#27184c,#172b52);border:1px solid #ffffff1c;border-radius:24px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.notice{font-size:.82rem;margin-top:14px}.modal,.dash-modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;padding:18px;align-items:center;justify-content:center;overflow:auto}.modal.open{display:flex}.modalbox{width:min(520px,100%);max-height:94vh;overflow:auto}.modalbox h2{font-size:1.5rem}.tabs,.formactions,.dash-actions{display:flex;gap:9px;margin:16px 0}.tab{flex:1;padding:10px;border-radius:10px;background:#20243a;color:white;border:1px solid var(--line)}.tab.active{background:#7047cb}.hidden{display:none!important}label{display:block;color:var(--muted);font-size:.88rem;margin:12px 0 6px}input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b0d17;color:white;font:inherit}.formactions .btn{flex:1}.message{font-size:.88rem;margin-top:12px;overflow-wrap:anywhere}.dash-modal.open{display:block}.dash-shell{width:min(850px,100%);margin:20px auto}.dash-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.dash-stat strong{display:block;font-size:1.3rem}footer{padding:30px 0;border-top:1px solid var(--line);font-size:.88rem}
-@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:50px 0 30px}.grid,.steps,.dash-grid{grid-template-columns:1fr}.department,.cta{display:block}.cta .btn{margin-top:15px}h1{letter-spacing:-2px}.currency{padding:8px}.navright{gap:7px}}
+
+nav{display:flex;align-items:center;justify-content:space-between;width:100%}
+
+.logo{font-size:1.4rem;font-weight:850}
+
+.logo span{color:#a78bfa}
+
+.navright{display:flex;align-items:center;gap:15px}
+
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.93rem}
+
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;cursor:pointer;color:white;background:linear-gradient(110deg,var(--purple),var(--blue))}
+
+.btn.secondary{background:#20243a;border:1px solid var(--line)}
+
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+.currency{background:#171a29;color:white;border:1px solid var(--line);padding:10px;border-radius:10px}
+
+.hero{padding:78px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+
+.tag,.label{display:inline-block;border:1px solid #8b5cf655;background:#8b5cf61a;color:#c4b5fd;padding:7px 12px;border-radius:30px;font-size:.82rem;font-weight:700}
+
+h1{font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.03;letter-spacing:-3px;margin:20px 0}
+
+.gradient{background:linear-gradient(100deg,#c4b5fd,#72a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.lead{color:var(--muted);font-size:1.1rem;max-width:560px}
+
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+.preview,.card,.modalbox,.dash-shell{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+
+.preview{background:linear-gradient(145deg,#1b1c31,#10121e)}
+
+.preview-top{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:18px}
+
+.status{color:var(--green)}
+
+.metric,.mini,.dash-stat{background:#ffffff08;border:1px solid #ffffff10;border-radius:14px;padding:16px;margin:10px 0}
+
+.metric strong,.mini b{display:block;font-size:1.2rem}
+
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.mini small,.metric small,.sub,.card p,.notice,footer{color:var(--muted)}
+
+section{padding:48px 0}
+
+.department{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:18px}
+
+h2{font-size:2rem;margin:0}
+
+.sub{margin:8px 0 0}
+
+.grid,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+.card h3{margin:12px 0 5px}
+
+.card p{font-size:.93rem}
+
+.icon{font-size:1.4rem}
+
+.cta{background:linear-gradient(110deg,#27184c,#172b52);border:1px solid #ffffff1c;border-radius:24px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+
+.notice{font-size:.82rem;margin-top:14px}
+
+.modal,.dash-modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;padding:18px;align-items:center;justify-content:center;overflow:auto}
+
+.modal.open{display:flex}
+
+.modalbox{width:min(520px,100%);max-height:94vh;overflow:auto}
+
+.modalbox h2{font-size:1.5rem}
+
+.tabs,.formactions,.dash-actions{display:flex;gap:9px;margin:16px 0}
+
+.tab{flex:1;padding:10px;border-radius:10px;background:#20243a;color:white;border:1px solid var(--line)}
+
+.tab.active{background:#7047cb}
+
+.hidden{display:none!important}
+
+label{display:block;color:var(--muted);font-size:.88rem;margin:12px 0 6px}
+
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b0d17;color:white;font:inherit}
+
+.formactions .btn{flex:1}
+
+.message{font-size:.88rem;margin-top:12px;overflow-wrap:anywhere}
+
+.dash-modal.open{display:block}
+
+.dash-shell{width:min(850px,100%);margin:20px auto}
+
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+
+.dash-stat strong{display:block;font-size:1.3rem}
+
+.profile-box{background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px}
+
+.profile-box h3{margin-top:0}
+
+.profile-actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+
+.profile-actions button{flex:1}
+
+footer{padding:30px 0;border-top:1px solid var(--line);font-size:.88rem}
+
+@media(max-width:760px){
+
+.navlinks{display:none}
+
+.hero{grid-template-columns:1fr;padding:50px 0 30px}
+
+.grid,.steps,.dash-grid{grid-template-columns:1fr}
+
+.department,.cta{display:block}
+
+.cta .btn{margin-top:15px}
+
+h1{letter-spacing:-2px}
+
+.currency{padding:8px}
+
+.navright{gap:7px}
+
+}
+
 </style>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head>
+
 <body>
-<header><div class="wrap"><nav><a class="logo" href="#top">Social<span>Plug</span></a><div class="navright"><div class="navlinks"><a href="#social">Social services</a><a href="#numbers">Virtual numbers</a><a href="#how">How it works</a></div><select class="currency" id="currency" aria-label="Choose currency"><option value="NGN">₦ NGN</option><option value="USD">$ USD</option></select><button class="btn" onclick="openModal('signup')">Get started</button></div></nav></div></header>
+
+<header>
+
+<div class="wrap">
+
+<nav>
+
+<a class="logo" href="#top">Social<span>Plug</span></a>
+
+<div class="navright">
+
+<div class="navlinks">
+
+<a href="#social">Social services</a>
+
+<a href="#numbers">Virtual numbers</a>
+
+<a href="#how">How it works</a>
+
+</div>
+
+<select class="currency" id="currency" aria-label="Choose currency">
+
+<option value="NGN">₦ NGN</option>
+
+<option value="USD">$ USD</option>
+
+</select>
+
+<button class="btn" onclick="openModal('signup')">Get started</button>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
 <main id="top">
-<div class="wrap hero"><div><span class="tag">✦ ONE PLATFORM. TWO DIGITAL SOLUTIONS.</span><h1>Your digital needs.<br><span class="gradient">Plugged in.</span></h1><p class="lead">SocialPlug brings social media campaign support and virtual phone number services together in one simple platform.</p><div class="hero-actions"><a class="btn" href="#social">Explore services →</a><a class="btn secondary" href="#numbers">Explore virtual numbers</a></div><p class="notice">Clear service information, transparent order handling and customer support. Availability depends on the service provider and country.</p></div>
-<div class="preview"><div class="preview-top"><b>Your SocialPlug hub</b><span class="status">● Live platform setup</span></div><div class="metric"><small>One account for both departments</small><strong>Social services + Virtual numbers</strong><small>Manage your requests from one place.</small></div><div class="mini-grid"><div class="mini"><b>01</b><small>Social campaigns</small></div><div class="mini"><b>02</b><small>Virtual numbers</small></div><div class="mini"><b>₦ / $</b><small>Currency options</small></div><div class="mini"><b>24/7*</b><small>Online access</small></div></div><p class="notice">*Website access does not mean every service or supplier is available at all times.</p><button class="btn secondary" type="button" onclick="openDashboard()">My account dashboard →</button></div></div>
-<section id="social"><div class="wrap"><div class="department"><div><h2>Social media services</h2><p class="sub">Plan campaigns and improve your online presence with platform-compliant support.</p></div><span class="label">DEPARTMENT 01</span></div><div class="grid">
+
+<div class="wrap hero">
+
+<div>
+
+<span class="tag">✦ ONE PLATFORM. TWO DIGITAL SOLUTIONS.</span>
+
+<h1>Your digital needs.<br><span class="gradient">Plugged in.</span></h1>
+
+<p class="lead">SocialPlug brings social media campaign support and virtual phone number services together in one simple platform.</p>
+
+<div class="hero-actions">
+
+<a class="btn" href="#social">Explore services →</a>
+
+<a class="btn secondary" href="#numbers">Explore virtual numbers</a>
+
+</div>
+
+<p class="notice">Clear service information, transparent order handling and customer support. Availability depends on the service provider and country.</p>
+
+</div>
+
+<div class="preview">
+
+<div class="preview-top">
+
+<b>Your SocialPlug hub</b>
+
+<span class="status">● Live platform setup</span>
+
+</div>
+
+<div class="metric">
+
+<small>One account for both departments</small>
+
+<strong>Social services + Virtual numbers</strong>
+
+<small>Manage your requests from one place.</small>
+
+</div>
+
+<div class="mini-grid">
+
+<div class="mini"><b>01</b><small>Social campaigns</small></div>
+
+<div class="mini"><b>02</b><small>Virtual numbers</small></div>
+
+<div class="mini"><b>₦ / $</b><small>Currency options</small></div>
+
+<div class="mini"><b>24/7*</b><small>Online access</small></div>
+
+</div>
+
+<p class="notice">*Website access does not mean every service or supplier is available at all times.</p>
+
+<button class="btn secondary" type="button" onclick="openDashboard()">My account dashboard →</button>
+
+</div>
+
+</div>
+
+<section id="social">
+
+<div class="wrap">
+
+<div class="department">
+
+<div>
+
+<h2>Social media services</h2>
+
+<p class="sub">Plan campaigns and improve your online presence with platform-compliant support.</p>
+
+</div>
+
+<span class="label">DEPARTMENT 01</span>
+
+</div>
+
+<div class="grid">
+
 <article class="card"><div class="icon">♪</div><h3>TikTok promotion</h3><p>Content promotion planning, audience targeting and campaign support.</p><span class="label">Campaign support</span></article>
+
 <article class="card"><div class="icon">◎</div><h3>Instagram growth</h3><p>Profile optimisation, content strategy and compliant promotional campaigns.</p><span class="label">Account growth</span></article>
+
 <article class="card"><div class="icon">▶</div><h3>YouTube promotion</h3><p>Video discovery campaigns, channel optimisation and content planning.</p><span class="label">Video promotion</span></article>
+
 <article class="card"><div class="icon">f</div><h3>Facebook promotion</h3><p>Page strategy, audience targeting and campaign setup assistance.</p><span class="label">Page promotion</span></article>
+
 <article class="card"><div class="icon">𝕏</div><h3>X promotion</h3><p>Content positioning and audience-building campaign support.</p><span class="label">Content reach</span></article>
-<article class="card"><div class="icon">✧</div><h3>Custom campaign</h3><p>Tell us your platform, target audience and campaign objective.</p><span class="label">Made to order</span></article></div><p class="notice">SocialPlug will not sell fake followers, bots, stolen accounts or guaranteed engagement. Campaigns must follow each platform's rules.</p></div></section>
-<section id="numbers"><div class="wrap"><div class="department"><div><h2>Virtual phone numbers</h2><p class="sub">Explore temporary SMS numbers and longer-term virtual number rentals, subject to country and provider support.</p></div><span class="label">DEPARTMENT 02</span></div><div class="grid">
+
+<article class="card"><div class="icon">✧</div><h3>Custom campaign</h3><p>Tell us your platform, target audience and campaign objective.</p><span class="label">Made to order</span></article>
+
+</div>
+
+<p class="notice">SocialPlug will not sell fake followers, bots, stolen accounts or guaranteed engagement. Campaigns must follow each platform's rules.</p>
+
+</div>
+
+</section>
+
+<section id="numbers">
+
+<div class="wrap">
+
+<div class="department">
+
+<div>
+
+<h2>Virtual phone numbers</h2>
+
+<p class="sub">Explore temporary SMS numbers and longer-term virtual number rentals, subject to country and provider support.</p>
+
+</div>
+
+<span class="label">DEPARTMENT 02</span>
+
+</div>
+
+<div class="grid">
+
 <article class="card"><div class="icon">✉</div><h3>Temporary SMS</h3><p>Short-term number access for supported SMS use cases. Availability and message delivery vary by provider.</p><span class="label">Short-term access</span></article>
+
 <article class="card"><div class="icon">☎</div><h3>Long-term numbers</h3><p>Rent a virtual number for a longer period where the supplier supports ongoing access.</p><span class="label">Number rental</span></article>
-<article class="card"><div class="icon">🌍</div><h3>Multiple countries</h3><p>Browse supported locations such as the USA, UK, Canada and other countries when available.</p><span class="label">Country options</span></article></div><p class="notice">Virtual numbers are not guaranteed to work with WhatsApp, banks or every online service. Use them only where permitted; they are not a way to bypass identity checks or account security.</p></div></section>
-<section id="how"><div class="wrap"><h2>How SocialPlug works</h2><p class="sub">We plan to start with manual order review, then add secure automation as the platform grows.</p><div class="steps"><div class="card"><span class="label">01 / CREATE ACCOUNT</span><h3>Join SocialPlug</h3><p>Create one customer account for both departments.</p></div><div class="card"><span class="label">02 / CHOOSE SERVICE</span><h3>Place a request</h3><p>Select a service and review its details.</p></div><div class="card"><span class="label">03 / TRACK</span><h3>Get updates</h3><p>View your order status and contact support.</p></div></div></div></section>
-<section><div class="wrap"><div class="cta"><div><h2>One account. More possibilities.</h2><p class="sub">Create your SocialPlug account to get started.</p></div><button class="btn" onclick="openModal('signup')">Create account →</button></div></div></section>
-</main><footer><div class="wrap">© 2026 SocialPlug. All rights reserved.</div></footer>
 
-<div class="modal" id="accountModal"><div class="modalbox"><h2 id="modalTitle">Welcome to SocialPlug</h2><p class="sub">Create an account or sign in securely.</p><div class="tabs"><button class="tab active" id="signupTab" onclick="showTab('signup')">Create account</button><button class="tab" id="loginTab" onclick="showTab('login')">Log in</button></div>
-<form id="accountForm"><div id="signupFields"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" placeholder="Your phone number"></div><label for="accountEmail">Email address</label><input id="accountEmail" type="email" required autocomplete="email" placeholder="you@example.com"><label for="accountPassword">Password</label><input id="accountPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"><div class="formactions"><button class="btn" type="submit" id="accountSubmit">Create account</button><button class="btn secondary" type="button" onclick="closeModal()">Close</button></div><p class="message" id="accountMessage" role="status">Your password is sent securely to Supabase authentication; never share it with anyone.</p></form></div></div>
+<article class="card"><div class="icon">🌍</div><h3>Multiple countries</h3><p>Browse supported locations such as the USA, UK, Canada and other countries when available.</p><span class="label">Country options</span></article>
 
-<div class="dash-modal" id="dashboardModal"><div class="dash-shell"><div class="dash-head"><div><b>SocialPlug customer dashboard</b><div class="notice" id="dashEmail">Your account</div></div><button class="btn secondary" type="button" onclick="signOut()">Sign out</button></div><div style="padding:20px"><span class="tag">CUSTOMER OVERVIEW</span><h2 style="margin-top:14px">Welcome to SocialPlug</h2><p class="sub">Your account is connected. Order and wallet features will be added in a later stage.</p><div class="dash-grid"><div class="dash-stat"><small>Wallet balance</small><strong>₦0.00</strong><small class="sub">Wallet not connected</small></div><div class="dash-stat"><small>Total orders</small><strong>0</strong><small class="sub">No orders placed</small></div><div class="dash-stat"><small>Account status</small><strong>Active</strong><small class="sub">Signed in</small></div></div></div></div></div>
+</div>
+
+<p class="notice">Virtual numbers are not guaranteed to work with WhatsApp, banks or every online service. Use them only where permitted; they are not a way to bypass identity checks or account security.</p>
+
+</div>
+
+</section>
+
+<section id="how">
+
+<div class="wrap">
+
+<h2>How SocialPlug works</h2>
+
+<p class="sub">We plan to start with manual order review, then add secure automation as the platform grows.</p>
+
+<div class="steps">
+
+<div class="card"><span class="label">01 / CREATE ACCOUNT</span><h3>Join SocialPlug</h3><p>Create one customer account for both departments.</p></div>
+
+<div class="card"><span class="label">02 / CHOOSE SERVICE</span><h3>Place a request</h3><p>Select a service and review its details.</p></div>
+
+<div class="card"><span class="label">03 / TRACK</span><h3>Get updates</h3><p>View your order status and contact support.</p></div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="wrap">
+
+<div class="cta">
+
+<div>
+
+<h2>One account. More possibilities.</h2>
+
+<p class="sub">Create your SocialPlug account to get started.</p>
+
+</div>
+
+<button class="btn" onclick="openModal('signup')">Create account →</button>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="wrap">© 2026 SocialPlug. All rights reserved.</div>
+
+</footer>
+
+<!-- ACCOUNT MODAL -->
+
+<div class="modal" id="accountModal">
+
+<div class="modalbox">
+
+<h2 id="modalTitle">Welcome to SocialPlug</h2>
+
+<p class="sub">Create an account or sign in securely.</p>
+
+<div class="tabs">
+
+<button class="tab active" id="signupTab" onclick="showTab('signup')">Create account</button>
+
+<button class="tab" id="loginTab" onclick="showTab('login')">Log in</button>
+
+</div>
+
+<form id="accountForm">
+
+<div id="signupFields">
+
+<label for="fullName">Full name</label>
+
+<input id="fullName" autocomplete="name" placeholder="Your full name">
+
+<label for="phone">Phone number</label>
+
+<input id="phone" type="tel" autocomplete="tel" placeholder="Your phone number">
+
+</div>
+
+<label for="accountEmail">Email address</label>
+
+<input id="accountEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+
+<label for="accountPassword">Password</label>
+
+<input id="accountPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+
+<div class="formactions">
+
+<button class="btn" type="submit" id="accountSubmit">Create account</button>
+
+<button class="btn secondary" type="button" onclick="closeModal()">Close</button>
+
+</div>
+
+<p class="message" id="accountMessage" role="status"></p>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- CUSTOMER DASHBOARD -->
+
+<div class="dash-modal" id="dashboardModal">
+
+<div class="dash-shell">
+
+<div class="dash-head">
+
+<div>
+
+<b>SocialPlug customer dashboard</b>
+
+<div class="notice" id="dashEmail">Your account</div>
+
+</div>
+
+<button class="btn secondary" type="button" onclick="signOut()">Sign out</button>
+
+</div>
+
+<div style="padding:20px">
+
+<span class="tag">CUSTOMER OVERVIEW</span>
+
+<h2 style="margin-top:14px">Welcome, <span id="welcomeName">Customer</span>!</h2>
+
+<p class="sub">Manage your SocialPlug customer account.</p>
+
+<div class="dash-grid">
+
+<div class="dash-stat">
+
+<small>Wallet balance</small>
+
+<strong>₦0.00</strong>
+
+<small class="sub">Wallet not connected</small>
+
+</div>
+
+<div class="dash-stat">
+
+<small>Total orders</small>
+
+<strong>0</strong>
+
+<small class="sub">No orders placed</small>
+
+</div>
+
+<div class="dash-stat">
+
+<small>Account status</small>
+
+<strong>Active</strong>
+
+<small class="sub">Signed in</small>
+
+</div>
+
+</div>
+
+<!-- PROFILE SECTION -->
+
+<div class="profile-box">
+
+<h3>My profile</h3>
+
+<p class="sub">View and update your personal information.</p>
+
+<form id="profileForm">
+
+<label for="profileName">Full name</label>
+
+<input id="profileName" type="text" required placeholder="Your full name">
+
+<label for="profilePhone">Phone number</label>
+
+<input id="profilePhone" type="tel" required placeholder="Your phone number">
+
+<label for="profileEmail">Email address</label>
+
+<input id="profileEmail" type="email" readonly>
+
+<div class="profile-actions">
+
+<button class="btn" type="submit" id="saveProfileBtn">
+
+Save changes
+
+</button>
+
+<button class="btn secondary" type="button" onclick="loadProfile()">
+
+Cancel
+
+</button>
+
+</div>
+
+<p class="message" id="profileMessage" role="status"></p>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
 
 <script>
+
+// ======================================
+
+// SUPABASE CONNECTION
+
+// ======================================
+
 const SUPABASE_URL = 'https://srbkqmuppuzljabzwjov.supabase.co';
+
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_1ogbxV5EgY3vI5a1oEJztw_kZ8c25AU';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-const modal=document.getElementById('accountModal');
-const dashboardModal=document.getElementById('dashboardModal');
-let currentTab='signup';
+const supabaseClient = window.supabase.createClient(
 
-function openModal(tab='signup'){modal.classList.add('open');showTab(tab);document.getElementById('accountMessage').textContent='';}
-function closeModal(){modal.classList.remove('open');}
-function showTab(tab){
-  currentTab=tab;
-  const signup=tab==='signup';
-  document.getElementById('signupFields').classList.toggle('hidden',!signup);
-  document.getElementById('fullName').required=signup;
-  document.getElementById('phone').required=signup;
-  document.getElementById('modalTitle').textContent=signup?'Create your SocialPlug account':'Log in to SocialPlug';
-  document.getElementById('accountSubmit').textContent=signup?'Create account':'Log in';
-  document.getElementById('accountPassword').autocomplete=signup?'new-password':'current-password';
-  document.getElementById('signupTab').classList.toggle('active',signup);
-  document.getElementById('loginTab').classList.toggle('active',!signup);
-  document.getElementById('accountMessage').textContent='';
+SUPABASE_URL,
+
+SUPABASE_PUBLISHABLE_KEY
+
+);
+
+// ======================================
+
+// ELEMENTS
+
+// ======================================
+
+const modal = document.getElementById('accountModal');
+
+const dashboardModal = document.getElementById('dashboardModal');
+
+let currentTab = 'signup';
+
+let currentUser = null;
+
+// ======================================
+
+// ACCOUNT MODAL
+
+// ======================================
+
+function openModal(tab='signup') {
+
+modal.classList.add('open');
+
+showTab(tab);
+
 }
-function showDashboard(user){
-  document.getElementById('dashEmail').textContent=user.email || 'Signed in';
-  dashboardModal.classList.add('open');
+
+function closeModal() {
+
+modal.classList.remove('open');
+
 }
-function openDashboard(){
-  supabaseClient.auth.getUser().then(({data,error})=>{
-    if(error || !data.user){openModal('login');return;}
-    showDashboard(data.user);
-  });
+
+function showTab(tab) {
+
+currentTab = tab;
+
+const signup = tab === 'signup';
+
+document.getElementById('signupFields').classList.toggle('hidden', !signup);
+
+document.getElementById('fullName').required = signup;
+
+document.getElementById('phone').required = signup;
+
+document.getElementById('modalTitle').textContent =
+
+signup ? 'Create your SocialPlug account' : 'Log in to SocialPlug';
+
+document.getElementById('accountSubmit').textContent =
+
+signup ? 'Create account' : 'Log in';
+
+document.getElementById('accountPassword').autocomplete =
+
+signup ? 'new-password' : 'current-password';
+
+document.getElementById('signupTab').classList.toggle('active', signup);
+
+document.getElementById('loginTab').classList.toggle('active', !signup);
+
+document.getElementById('accountMessage').textContent = '';
+
 }
-async function signOut(){
-  const {error}=await supabaseClient.auth.signOut();
-  dashboardModal.classList.remove('open');
-  if(error) alert('Sign-out error: '+error.message);
-  else document.getElementById('accountMessage').textContent='You have signed out.';
+
+// ======================================
+
+// SAVE OR CREATE CUSTOMER PROFILE
+
+// ======================================
+
+async function ensureProfile(user) {
+
+const metadata = user.user_metadata || {};
+
+const fullName = metadata.full_name || '';
+
+const phone = metadata.phone || '';
+
+const { data: existing, error: fetchError } = await supabaseClient
+
+.from('profiles')
+
+.select('*')
+
+.eq('id', user.id)
+
+.maybeSingle();
+
+if (fetchError) throw fetchError;
+
+if (!existing) {
+
+const { data, error } = await supabaseClient
+
+.from('profiles')
+
+.upsert({
+
+id: user.id,
+
+full_name: fullName,
+
+phone: phone,
+
+email: user.email
+
+}, {
+
+onConflict: 'id'
+
+})
+
+.select()
+
+.single();
+
+if (error) throw error;
+
+return data;
+
 }
-document.getElementById('accountForm').addEventListener('submit',async(e)=>{
-  e.preventDefault();
-  const submit=document.getElementById('accountSubmit');
-  const message=document.getElementById('accountMessage');
-  const email=document.getElementById('accountEmail').value.trim();
-  const password=document.getElementById('accountPassword').value;
-  submit.disabled=true;submit.textContent='Please wait…';message.textContent='Connecting securely…';
-  try{
-    if(currentTab==='signup'){
-      const fullName=document.getElementById('fullName').value.trim();
-      const phone=document.getElementById('phone').value.trim();
-      const {data,error}=await supabaseClient.auth.signUp({
-        email,password,
-        options:{data:{full_name:fullName,phone}}
-      });
-      if(error) throw error;
-      if(data.session && data.user){
-        closeModal();showDashboard(data.user);
-        message.textContent='Account created successfully.';
-      }else{
-        message.textContent='Registration submitted. Check your email for a confirmation link, then return here to log in. If no email arrives, check spam.';
-      }
-    }else{
-      const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-      if(error) throw error;
-      closeModal();showDashboard(data.user);
-    }
-  }catch(error){
-    message.textContent=error.message || 'Something went wrong. Please try again.';
-  }finally{
-    submit.disabled=false;submit.textContent=currentTab==='signup'?'Create account':'Log in';
-  }
+
+return existing;
+
+}
+
+// ======================================
+
+// LOAD CUSTOMER PROFILE
+
+// ======================================
+
+async function loadProfile() {
+
+if (!currentUser) return;
+
+const message = document.getElementById('profileMessage');
+
+message.textContent = 'Loading your profile...';
+
+try {
+
+const profile = await ensureProfile(currentUser);
+
+document.getElementById('profileName').value =
+
+profile.full_name || currentUser.user_metadata?.full_name || '';
+
+document.getElementById('profilePhone').value =
+
+profile.phone || currentUser.user_metadata?.phone || '';
+
+document.getElementById('profileEmail').value =
+
+currentUser.email || '';
+
+document.getElementById('welcomeName').textContent =
+
+profile.full_name || 'Customer';
+
+document.getElementById('dashEmail').textContent =
+
+currentUser.email || 'Signed in';
+
+message.textContent = '';
+
+} catch(error) {
+
+message.textContent = 'Profile loading error: ' + error.message;
+
+}
+
+}
+
+// ======================================
+
+// SHOW CUSTOMER DASHBOARD
+
+// ======================================
+
+async function showDashboard(user) {
+
+currentUser = user;
+
+dashboardModal.classList.add('open');
+
+await loadProfile();
+
+}
+
+async function openDashboard() {
+
+const { data, error } = await supabaseClient.auth.getUser();
+
+if (error || !data.user) {
+
+openModal('login');
+
+return;
+
+}
+
+await showDashboard(data.user);
+
+}
+
+// ======================================
+
+// UPDATE CUSTOMER PROFILE
+
+// ======================================
+
+document.getElementById('profileForm').addEventListener('submit', async function(e) {
+
+e.preventDefault();
+
+if (!currentUser) return;
+
+const button = document.getElementById('saveProfileBtn');
+
+const message = document.getElementById('profileMessage');
+
+const fullName = document.getElementById('profileName').value.trim();
+
+const phone = document.getElementById('profilePhone').value.trim();
+
+if (!fullName || !phone) {
+
+message.textContent = 'Please enter your full name and phone number.';
+
+return;
+
+}
+
+button.disabled = true;
+
+button.textContent = 'Saving...';
+
+message.textContent = 'Updating your profile...';
+
+try {
+
+const { data, error } = await supabaseClient
+
+.from('profiles')
+
+.update({
+
+full_name: fullName,
+
+phone: phone
+
+})
+
+.eq('id', currentUser.id)
+
+.select()
+
+.single();
+
+if (error) throw error;
+
+document.getElementById('welcomeName').textContent =
+
+data.full_name;
+
+message.textContent = 'Your profile has been updated successfully!';
+
+} catch(error) {
+
+message.textContent = 'Update failed: ' + error.message;
+
+} finally {
+
+button.disabled = false;
+
+button.textContent = 'Save changes';
+
+}
+
 });
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-  if(event==='SIGNED_IN' && session?.user){
-    // Session is retained by Supabase; dashboard opens after the user submits the form.
-  }
+
+// ======================================
+
+// SIGN OUT
+
+// ======================================
+
+async function signOut() {
+
+const { error } = await supabaseClient.auth.signOut();
+
+dashboardModal.classList.remove('open');
+
+currentUser = null;
+
+if (error) {
+
+alert('Sign-out error: ' + error.message);
+
+}
+
+}
+
+// ======================================
+
+// REGISTRATION AND LOGIN
+
+// ======================================
+
+document.getElementById('accountForm').addEventListener('submit', async function(e) {
+
+e.preventDefault();
+
+const submit = document.getElementById('accountSubmit');
+
+const message = document.getElementById('accountMessage');
+
+const email = document.getElementById('accountEmail').value.trim();
+
+const password = document.getElementById('accountPassword').value;
+
+submit.disabled = true;
+
+submit.textContent = 'Please wait...';
+
+message.textContent = 'Connecting securely...';
+
+try {
+
+if (currentTab === 'signup') {
+
+const fullName = document.getElementById('fullName').value.trim();
+
+const phone = document.getElementById('phone').value.trim();
+
+const { data, error } = await supabaseClient.auth.signUp({
+
+email,
+
+password,
+
+options: {
+
+data: {
+
+full_name: fullName,
+
+phone: phone
+
+}
+
+}
+
 });
-modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-dashboardModal.addEventListener('click',e=>{if(e.target===dashboardModal)dashboardModal.classList.remove('open');});
-document.getElementById('currency').addEventListener('change',e=>{document.getElementById('currency').value=e.target.value;});
+
+if (error) throw error;
+
+if (data.session && data.user) {
+
+await ensureProfile(data.user);
+
+closeModal();
+
+await showDashboard(data.user);
+
+} else {
+
+message.textContent =
+
+'Registration submitted! Check your email for a confirmation link. After confirming, return here and log in to access your profile.';
+
+}
+
+} else {
+
+const { data, error } = await supabaseClient.auth.signInWithPassword({
+
+email,
+
+password
+
+});
+
+if (error) throw error;
+
+closeModal();
+
+await showDashboard(data.user);
+
+}
+
+} catch(error) {
+
+message.textContent = error.message || 'Something went wrong. Please try again.';
+
+} finally {
+
+submit.disabled = false;
+
+submit.textContent =
+
+currentTab === 'signup' ? 'Create account' : 'Log in';
+
+}
+
+});
+
+// ======================================
+
+// AUTHENTICATION SESSION
+
+// ======================================
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+if (event === 'SIGNED_OUT') {
+
+currentUser = null;
+
+dashboardModal.classList.remove('open');
+
+}
+
+});
+
+// ======================================
+
+// CLOSE MODALS
+
+// ======================================
+
+modal.addEventListener('click', e => {
+
+if (e.target === modal) closeModal();
+
+});
+
+dashboardModal.addEventListener('click', e => {
+
+if (e.target === dashboardModal) {
+
+dashboardModal.classList.remove('open');
+
+}
+
+});
+
+// ======================================
+
+// CURRENCY SELECTOR
+
+// ======================================
+
+document.getElementById('currency').addEventListener('change', e => {
+
+document.getElementById('currency').value = e.target.value;
+
+});
+
 </script>
+
 </body>
+
 </html>
