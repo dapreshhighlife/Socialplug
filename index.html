@@ -198,7 +198,7 @@ document.getElementById('walletFundingForm').addEventListener('submit',async fun
  if(!Number.isInteger(amount)||amount<100){message.textContent='Minimum wallet deposit is ₦100.';return;}
  button.disabled=true;button.textContent='Preparing payment...';message.textContent='Connecting to Paystack...';
  try{
-  const {data,error}=await supabaseClient.,functions.invoke('Paystack-wallet'{body:{action:'initialize',amount}});
+  const {data,error}=await supabaseClient.functions.invoke('Paystack-wallet', {body:{action:'initialize',amount}});
   if(error)throw error;
   if(!data||!data.authorization_url)throw new Error(data?.error||'Could not initialize payment.');
   message.textContent='Redirecting to secure Paystack checkout...';
@@ -218,7 +218,7 @@ async function verifyPaystackPayment(){
   if(authError)throw authError;
   if(!authData.user)throw new Error('Payment returned, but your session is not active. Log in and contact support with payment reference: '+reference);
   currentUser=authData.user;
-  const {data,error}=await supabaseClient.,functions.invoke('Paystack-wallet'{body:{action:'verify',reference}});
+  const {data,error}=await supabaseClient.functions.invoke('Paystack-wallet', {body:{action:'verify',reference}});
   if(error)throw error;
   if(!data||data.success!==true)throw new Error(data?.error||'Payment verification was not successful.');
   history.replaceState({},document.title,window.location.pathname);
